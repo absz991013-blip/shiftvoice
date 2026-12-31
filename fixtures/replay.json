@@ -1,0 +1,430 @@
+{
+  "_note": "Recorded sample responses for replay mode (SHIFTVOICE_MODE=replay, no API key). Every replay response carries mode=replay so the UI labels it 'no API call'.",
+  "grounded_answers": [
+    {
+      "match": [
+        "42 nm",
+        "42nm",
+        "step 6",
+        "38 nm",
+        "38nm"
+      ],
+      "response": {
+        "answered": true,
+        "answer": "Step 6 asks for 42 Nm, not 38. The bracket carries an e-coat layer that compresses under load; the trial at 38 Nm left a 0.4 mm joint gap after 48 hours. The 38 Nm value was deviation DE-118, which expired on 21 November 2026.",
+        "citations": [
+          1,
+          2
+        ],
+        "confidence": 0.93,
+        "needs_team_leader": false,
+        "missing_document": ""
+      }
+    },
+    {
+      "match": [
+        "feels different",
+        "feel different",
+        "feels loose",
+        "is that me"
+      ],
+      "response": {
+        "answered": true,
+        "answer": "Then it is the part before it is you. Compare the torque trace of the last three cycles: if the trace is flat and the bolt still feels loose, suspect the bracket or the bolt lot, stop the cycle, and call the team leader with the part number and lot.",
+        "citations": [
+          1
+        ],
+        "confidence": 0.86,
+        "needs_team_leader": true,
+        "missing_document": ""
+      }
+    },
+    {
+      "match": [
+        "not in the alarm table",
+        "alarm code is not",
+        "unfamiliar alarm"
+      ],
+      "response": {
+        "answered": true,
+        "answer": "Stop work and hand it to a person. The stop-work rule says to escalate when the alarm code is not in the alarm table; the team leader receives the procedure version, the node reached, every measurement and the documents cited.",
+        "citations": [
+          2
+        ],
+        "confidence": 0.88,
+        "needs_team_leader": true,
+        "missing_document": ""
+      }
+    },
+    {
+      "match": [
+        "al-412",
+        "al412",
+        "alarm 412",
+        "알람"
+      ],
+      "response": {
+        "answered": true,
+        "answer": "AL-412 is a J2 brake release fault: the brake did not release within 400 ms of the command, or the arm lost holding torque while released. Check supply voltage at CN-04, the relay contact, then encoder offset. The same relay failed in three of the last five AL-412 events on ST51-R2.",
+        "citations": [
+          1,
+          2
+        ],
+        "confidence": 0.92,
+        "needs_team_leader": false,
+        "missing_document": ""
+      }
+    },
+    {
+      "match": [
+        "torque trace",
+        "read the trace",
+        "trace mean"
+      ],
+      "response": {
+        "answered": true,
+        "answer": "Compare the torque trace of the last three cycles. If the trace is flat and the bolt still feels loose, suspect the bracket or the bolt lot, stop and call the team leader with the part number and lot. Do not re-tighten a bolt that already passed its trace window.",
+        "citations": [
+          1
+        ],
+        "confidence": 0.88,
+        "needs_team_leader": false,
+        "missing_document": ""
+      }
+    },
+    {
+      "match": [
+        "calibration",
+        "sticker",
+        "torque wrench",
+        "교정"
+      ],
+      "response": {
+        "answered": true,
+        "answer": "The station 51 torque wrench was recalibrated on 20 November 2026 and the sticker is valid until 20 February 2027. A wrench past its sticker date must be removed from the station and the team leader notified.",
+        "citations": [
+          1
+        ],
+        "confidence": 0.9,
+        "needs_team_leader": false,
+        "missing_document": ""
+      }
+    },
+    {
+      "match": [
+        "loto",
+        "lockout",
+        "tagout",
+        "j2 axis",
+        "inside the j2"
+      ],
+      "response": {
+        "answered": true,
+        "answer": "Before working inside the J2 axis envelope: place the controller in manual, verify servo off, confirm the fence is closed and locked, and fit the LOTO tag on the J2 axis isolator. All four are confirmed before the first mechanical action.",
+        "citations": [
+          1
+        ],
+        "confidence": 0.91,
+        "needs_team_leader": false,
+        "missing_document": ""
+      }
+    },
+    {
+      "match": [
+        "joint gap",
+        "failure mode"
+      ],
+      "response": {
+        "answered": true,
+        "answer": "The joint gap failure mode is a gap above 0.3 mm at the B-pillar bracket. Water can enter the cavity and cause corrosion within two winters. Severity 8. Detection is a torque trace per cycle, not visual inspection.",
+        "citations": [
+          1
+        ],
+        "confidence": 0.9,
+        "needs_team_leader": false,
+        "missing_document": ""
+      }
+    },
+    {
+      "match": [
+        "relay last replaced",
+        "brake relay",
+        "repair history"
+      ],
+      "response": {
+        "answered": true,
+        "answer": "On 4 November 2026 the J2 brake relay was replaced on ST51-R2 after 19.4 V was measured at CN-04. The same relay failed in three of the last five AL-412 events on this robot.",
+        "citations": [
+          1
+        ],
+        "confidence": 0.92,
+        "needs_team_leader": false,
+        "missing_document": ""
+      }
+    }
+  ],
+  "default_abstain": {
+    "answered": false,
+    "answer": "Nothing in this station's documents answers that. The question is logged as an abstention and goes to the team leader.",
+    "citations": [],
+    "confidence": 0.2,
+    "needs_team_leader": true,
+    "missing_document": "No station-51 document covers this question"
+  },
+  "extractions": {
+    "default": {
+      "document_type": "handwritten_log",
+      "handwriting_quality": "mixed",
+      "notes": "",
+      "station": {
+        "value": "Station 51",
+        "confidence": 0.94,
+        "evidence": "Station 51"
+      },
+      "shift": {
+        "value": "B",
+        "confidence": 0.95,
+        "evidence": "Shift: B"
+      },
+      "date": {
+        "value": "2026-12-17",
+        "confidence": 0.92,
+        "evidence": "17-12-2026"
+      },
+      "asset_tag": {
+        "value": "ST51-R2",
+        "confidence": 0.96,
+        "evidence": "Asset: ST51-R2"
+      },
+      "fault_code": {
+        "value": "AL-412",
+        "confidence": 0.97,
+        "evidence": "Alarm: AL-412"
+      },
+      "symptom": {
+        "value": "Arm does not hold at brake release",
+        "confidence": 0.93,
+        "evidence": "arm does not hold at brake release"
+      },
+      "measurement": {
+        "value": "19.4 V at CN-04 pins 3-4",
+        "confidence": 0.91,
+        "evidence": "Measured at CN-04 pins 3-4: 19.4 V"
+      },
+      "cause": {
+        "value": "Brake relay contact resistance",
+        "confidence": 0.9,
+        "evidence": "Cause: brake relay contact resistance"
+      },
+      "action": {
+        "value": "Replaced relay P/N 4-1120-A, re-test passed",
+        "confidence": 0.94,
+        "evidence": "replaced relay P/N 4-1120-A, re-test passed"
+      },
+      "part_number": {
+        "value": "4-1120-A",
+        "confidence": 0.95,
+        "evidence": "P/N 4-1120-A"
+      },
+      "part_lot": {
+        "value": "26K14",
+        "confidence": 0.9,
+        "evidence": "Lot: 26K14"
+      },
+      "downtime": {
+        "value": "23 min",
+        "confidence": 0.93,
+        "evidence": "Downtime: 23 min"
+      },
+      "safety_flag": {
+        "value": "no",
+        "confidence": 0.9,
+        "evidence": "no safety hold written"
+      }
+    },
+    "low": {
+      "document_type": "handwritten_log",
+      "handwriting_quality": "poor",
+      "notes": "Part lot and cause partly smudged",
+      "station": {
+        "value": "Station 51",
+        "confidence": 0.8,
+        "evidence": "Station 51"
+      },
+      "shift": {
+        "value": "B",
+        "confidence": 0.86,
+        "evidence": "B"
+      },
+      "date": {
+        "value": "2026-12-18",
+        "confidence": 0.8,
+        "evidence": "18-12"
+      },
+      "asset_tag": {
+        "value": "ST51-R2",
+        "confidence": 0.88,
+        "evidence": "ST51-R2"
+      },
+      "fault_code": {
+        "value": "AL-412",
+        "confidence": 0.9,
+        "evidence": "AL-412"
+      },
+      "symptom": {
+        "value": "Arm sags at brake release",
+        "confidence": 0.82,
+        "evidence": "arm sags"
+      },
+      "measurement": {
+        "value": "24 V at CN-04",
+        "confidence": 0.62,
+        "evidence": "24 V?"
+      },
+      "cause": {
+        "value": "Brake coil suspect",
+        "confidence": 0.58,
+        "evidence": "coil?"
+      },
+      "action": {
+        "value": "Coil measured, in spec",
+        "confidence": 0.61,
+        "evidence": "measured coil"
+      },
+      "part_number": {
+        "value": null,
+        "confidence": 0.0,
+        "evidence": ""
+      },
+      "part_lot": {
+        "value": null,
+        "confidence": 0.0,
+        "evidence": ""
+      },
+      "downtime": {
+        "value": "18 min",
+        "confidence": 0.7,
+        "evidence": "18 min"
+      },
+      "safety_flag": {
+        "value": "unclear",
+        "confidence": 0.4,
+        "evidence": "smudge near LOTO line"
+      }
+    },
+    "conflict": {
+      "document_type": "handwritten_log",
+      "handwriting_quality": "clear",
+      "notes": "",
+      "station": {
+        "value": "Station 51",
+        "confidence": 0.95,
+        "evidence": "Station 51"
+      },
+      "shift": {
+        "value": "B",
+        "confidence": 0.95,
+        "evidence": "B"
+      },
+      "date": {
+        "value": "2026-12-19",
+        "confidence": 0.94,
+        "evidence": "19-12-2026"
+      },
+      "asset_tag": {
+        "value": "ST51-R2",
+        "confidence": 0.95,
+        "evidence": "ST51-R2"
+      },
+      "fault_code": {
+        "value": "AL-412",
+        "confidence": 0.95,
+        "evidence": "AL-412"
+      },
+      "symptom": {
+        "value": "Bracket bolt loose after tightening",
+        "confidence": 0.9,
+        "evidence": "bolt loose"
+      },
+      "measurement": {
+        "value": "38 Nm applied at step 6",
+        "confidence": 0.93,
+        "evidence": "38 Nm"
+      },
+      "cause": {
+        "value": "Suspected e-coat compression",
+        "confidence": 0.85,
+        "evidence": "e-coat"
+      },
+      "action": {
+        "value": "Re-tightened bracket bolt to 38 Nm",
+        "confidence": 0.92,
+        "evidence": "re-tightened to 38 Nm"
+      },
+      "part_number": {
+        "value": null,
+        "confidence": 0.0,
+        "evidence": ""
+      },
+      "part_lot": {
+        "value": null,
+        "confidence": 0.0,
+        "evidence": ""
+      },
+      "downtime": {
+        "value": "11 min",
+        "confidence": 0.9,
+        "evidence": "11 min"
+      },
+      "safety_flag": {
+        "value": "no",
+        "confidence": 0.9,
+        "evidence": "no safety note"
+      }
+    }
+  },
+  "log_draft": {
+    "cmms_order": {
+      "asset_tag": "ST51-R2",
+      "fault_code": "AL-412",
+      "symptom": "Arm does not hold at brake release",
+      "measurement": "19.4 V at CN-04 pins 3-4",
+      "cause": "Brake relay contact resistance",
+      "action": "Replaced relay P/N 4-1120-A, re-test passed",
+      "part_number": "4-1120-A",
+      "part_lot": "26K14",
+      "downtime_min": "23",
+      "safety_class_unchanged": true
+    },
+    "logbook_row": {
+      "date": "17-12",
+      "shift": "B",
+      "asset": "ST51-R2",
+      "code": "AL-412",
+      "action": "Relay 4-1120-A",
+      "min": "23"
+    },
+    "missing_fields": [],
+    "needs_engineer_approval": false,
+    "engineer_note": ""
+  },
+  "handover_brief": {
+    "first_ten_minutes": [
+      {
+        "item_id": 2,
+        "why": "AL-412 brake release fault on ST51-R2 has repeated three times and is still open [2].",
+        "first_action": "Check the relay lot and confirm the brake release test before the line starts."
+      },
+      {
+        "item_id": 1,
+        "why": "The B-pillar bracket bolt torque deviation on ST51 is unresolved [1].",
+        "first_action": "Verify step 6 is back at 42 Nm and inspect the last three torque traces."
+      }
+    ],
+    "summary": "Two open items carry over. ST51-R2 has a repeating AL-412 brake release fault; station 51 bracket torque also needs verification. Close the brake release test first.",
+    "citations": [
+      2,
+      1
+    ]
+  }
+}

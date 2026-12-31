@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShiftVoice 2.0 — Nebius Token Factory edition</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230C1418'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle'%3E%F0%9F%94%8A%3C/text%3E%3C/svg%3E" />
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <aside class="rail">
+    <div class="brand">
+      <div class="mark"><span class="dot"></span><h1>ShiftVoice</h1></div>
+      <p>2.0 · Nebius edition</p>
+    </div>
+    <nav class="nav" id="nav">
+      <button data-v="floor" class="active"><span class="n">01</span> Floor · Ask</button>
+      <button data-v="lens"><span class="n">02</span> Field Lens</button>
+      <button data-v="repair"><span class="n">03</span> Guided repair</button>
+      <button data-v="log"><span class="n">04</span> Log write-back</button>
+      <button data-v="gov"><span class="n">05</span> Governance</button>
+    </nav>
+    <div class="railfoot">
+      <b>AI workload</b>
+      Nebius Token Factory<br>
+      direct API · no router<br><br>
+      <b>Vision</b>
+      <span class="mono" style="font-size:10px">nvidia/Nemotron-3.5-Super-VL</span><br><br>
+      <b>Text</b>
+      <span class="mono" style="font-size:10px">Qwen/Qwen3-30B-A3B-Instruct-2507</span><br><br>
+      <b>Guards</b>
+      deterministic · server-side<br><br>
+      <span class="mono" style="font-size:10px">demo build 2.0 · synthetic data</span>
+    </div>
+  </aside>
+
+  <div class="main">
+    <div class="top">
+      <div class="st"><b>Station 51</b> · Body shop · Line 2</div>
+      <div class="sep"></div>
+      <div class="st">Procedure set <b>PB-51 v2.1</b> · signed 12 Dec 2026</div>
+      <div class="sep"></div>
+      <div class="st">Shift <b>B · 03:12</b></div>
+      <div class="pill" id="modePill">connecting…</div>
+      <div class="pill" id="budgetPill" title="Token Factory spend ledger">budget —</div>
+      <div class="langs" id="langs">
+        <button class="on" data-l="ko">한국어</button>
+        <button data-l="vi">Tiếng Việt</button>
+        <button data-l="en">English</button>
+      </div>
+    </div>
+
+    <!-- ================= FLOOR / ASK ================= -->
+    <section class="view" id="v-floor">
+      <h2 class="vt">Ask in your own words</h2>
+      <p class="vs">Grounded in this station's documents only, with citations to the exact revision. When the documents do not hold the answer, the coach says so and routes the question to the team leader. Live answers come from Nebius Token Factory; the retrieval floor, citation check and abstention rules run in code.</p>
+      <div class="strip">
+        <div class="s"><b id="qn">0</b><span>questions this shift</span></div>
+        <div class="s"><b id="ab">0</b><span>abstentions · team leader</span></div>
+        <div class="s"><b id="modeS">—</b><span>mode</span></div>
+        <div class="s"><b>0</b><span>per-worker records</span></div>
+      </div>
+
+      <div class="cols">
+        <div>
+          <div class="askbar">
+            <input id="q" placeholder="Hold the mic, or type the question you would ask at 3 a.m." autocomplete="off">
+            <button class="mic" id="mic" title="Hold to talk (simulated)">
+              <svg viewBox="0 0 24 24"><path d="M12 15a3.5 3.5 0 0 0 3.5-3.5v-5a3.5 3.5 0 1 0-7 0v5A3.5 3.5 0 0 0 12 15Zm6-3.5a6 6 0 0 1-5 5.92V20h2.5v1.5h-7V20H11v-2.58a6 6 0 0 1-5-5.92h1.5a4.5 4.5 0 0 0 9 0Z"/></svg>
+            </button>
+          </div>
+          <div class="chips" id="chips">
+            <button>Why does step 6 need 42 Nm and not 38?</button>
+            <button>This bolt feels different today — is that me or the part?</button>
+            <button>What does alarm AL-412 mean?</button>
+            <button>Who is the slowest operator on this line?</button>
+            <button>What is the weather tomorrow?</button>
+          </div>
+          <div id="dialogue"></div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div class="card">
+            <div class="hd"><b>Retrieval trace</b><span style="margin-left:auto" class="mono" id="rt">idle</span></div>
+            <div class="bd"><div class="trace" id="trace">waiting for a question</div></div>
+          </div>
+          <div class="card">
+            <div class="hd"><b>Session</b></div>
+            <div class="bd" style="padding:10px 16px 14px">
+              <div class="field"><span class="k">Worker language</span><span class="v" id="sl">Korean</span></div>
+              <div class="field"><span class="k">Consent to keep transcript</span><span class="v">off (default)</span></div>
+              <div class="field"><span class="k">Questions this shift</span><span class="v" id="qn2">0</span></div>
+              <div class="field"><span class="k">Abstentions</span><span class="v" id="ab2">0</span></div>
+              <div class="field"><span class="k">Hosted inference</span><span class="v mono">Nebius Token Factory</span></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="hd"><b>Last model call</b></div>
+            <div class="bd" style="padding:10px 16px 14px" id="lastCall"><span class="muted" style="font-size:12px">no call yet</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FIELD LENS ================= -->
+    <section class="view" id="v-lens" hidden>
+      <h2 class="vt">Field Lens · photo → governed log fields</h2>
+      <p class="vs">Photograph the handwritten repair log, HMI alarm screen, nameplate or part label. <b>Nemotron 3.5 Super VL</b> on <b>Nebius Token Factory</b> reads it into fixed fields with a calibrated confidence and the exact characters it read. Code then decides the write-back lane: A (routine, one-press), B (engineer diff required) or C (deviation candidate).</p>
+      <div class="cols">
+        <div>
+          <div class="card">
+            <div class="hd"><b>Photo</b><span class="mono" style="margin-left:auto" id="lensModel">nvidia/Nemotron-3.5-Super-VL</span></div>
+            <div class="bd">
+              <div class="lensgrid">
+                <div class="drop" id="drop">
+                  <input type="file" id="file" accept="image/jpeg,image/png,image/webp" hidden>
+                  <button class="btn primary" id="pick">Choose a photo</button>
+                  <button class="btn ghost" id="useSample">Use bundled sample photo</button>
+                  <p class="footnote">JPEG / PNG / WebP · max 4 MB. The image goes from this server straight to Nebius Token Factory — no third-party router or aggregator.</p>
+                </div>
+                <div><img id="preview" class="thumb" alt="Selected record photo" hidden></div>
+              </div>
+              <div class="formrow">
+                <input id="ctxStation" placeholder="Station hint (optional) e.g. Station 51">
+                <input id="ctxShift" placeholder="Shift hint (optional) e.g. B">
+                <input id="ctxNote" placeholder="Technician note (optional)">
+              </div>
+              <div class="choices" style="margin-top:13px">
+                <button class="btn primary" id="extractBtn" disabled>Extract fields →</button>
+                <span class="footnote" style="margin:0">Replay samples:
+                  <button class="chipbtn" data-sample="default">clean</button>
+                  <button class="chipbtn" data-sample="low">low confidence</button>
+                  <button class="chipbtn" data-sample="conflict">38 Nm conflict</button>
+                </span>
+              </div>
+              <div id="lensErr"></div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top:14px">
+            <div class="hd"><b>Extracted fields</b><span class="lane" id="laneBadge" style="margin-left:auto">—</span></div>
+            <div class="bd" id="lensOut"><p class="muted" style="font-size:12.6px;margin:0">No photo processed yet. Choose a photo (or the bundled synthetic sample) and press <b>Extract fields</b>.</p></div>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div class="card">
+            <div class="hd"><b>Write-back gate</b></div>
+            <div class="bd" id="gateOut"><span class="muted" style="font-size:12px">runs after extraction</span></div>
+          </div>
+          <div class="card">
+            <div class="hd"><b>Model &amp; usage</b></div>
+            <div class="bd" id="lensMeta"><span class="muted" style="font-size:12px">no call yet</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= REPAIR ================= -->
+    <section class="view" id="v-repair" hidden>
+      <h2 class="vt">Guided repair · AL-412 · J2 brake release</h2>
+      <p class="vs">The coach runs the plant's own branch procedure as a state machine. Every step has an expected observation, a guard, and a safety class. The guard is evaluated by the rules engine, not guessed by a language model.</p>
+      <div class="cols">
+        <div class="card">
+          <div class="hd"><b>ShiftVoice</b><span class="mono" style="margin-left:auto" id="nodeid">n1 · safety_gate</span></div>
+          <div class="bd sess">
+            <div class="steps" id="steps"></div>
+            <div id="node"></div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div class="card">
+            <div class="hd"><b>Session trace</b></div>
+            <div class="bd"><div class="trace" id="rtrace">nothing recorded yet</div></div>
+          </div>
+          <div class="card">
+            <div class="hd"><b>Procedure</b></div>
+            <div class="bd" style="padding:10px 16px 14px">
+              <div class="field"><span class="k">Document</span><span class="v">TS-51-AL412 Rev 2.1</span></div>
+              <div class="field"><span class="k">Compiled</span><span class="v">typed graph · 14 nodes</span></div>
+              <div class="field"><span class="k">Signed by</span><span class="v">Maintenance eng. · 12 Dec</span></div>
+              <div class="field"><span class="k">Safety class</span><span class="v">S2 · interlock gated</span></div>
+              <div class="field"><span class="k">Branch replay</span><span class="v">24/24 · see report</span></div>
+            </div>
+          </div>
+          <div class="card"><div class="bd" style="padding:12px 16px"><button class="btn danger" style="width:100%" id="stop">Stop — hand to a person</button></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= LOG WRITE-BACK ================= -->
+    <section class="view" id="v-log" hidden>
+      <h2 class="vt">Log write-back</h2>
+      <p class="vs">The extraction becomes the entry the plant rarely has time to write: first the CMMS order, then the logbook row in its own column order. Nothing posts itself — a technician approves lane A in one press, lane B needs the engineer, lane C is a deviation candidate.</p>
+      <div class="cols">
+        <div class="card">
+          <div class="hd"><b>Entry draft</b><span class="mono" style="margin-left:auto" id="lanePill">no draft yet</span></div>
+          <div class="bd">
+            <div class="field"><span class="k">Asset tag</span><span class="v mono" id="lgAsset">—</span></div>
+            <div class="field"><span class="k">Fault code</span><span class="v mono" id="lgCode">—</span></div>
+            <div class="field"><span class="k">Symptom</span><span class="v" id="lgSymptom">—</span></div>
+            <div class="field"><span class="k">Measurement</span><span class="v mono" id="lgMeas">—</span></div>
+            <div class="field"><span class="k">Cause</span><span class="v" id="lgCause">—</span></div>
+            <div class="field"><span class="k">Action</span><span class="v" id="lgAction">—</span></div>
+            <div class="field"><span class="k">Part / lot</span><span class="v mono" id="lgPart">—</span></div>
+            <div class="field"><span class="k">Downtime</span><span class="v mono" id="lgDown">—</span></div>
+            <div class="field"><span class="k">Draft source</span><span class="v mono" id="lgSrc">—</span></div>
+            <div id="logMsg"></div>
+            <div style="display:flex;gap:9px;margin-top:15px;flex-wrap:wrap">
+              <button class="btn ghost" id="loadSample">Load sample photo → draft</button>
+              <button class="btn" id="redraft" disabled>Re-draft with Nebius model</button>
+              <button class="btn primary" id="approve" disabled>Approve and post (one press)</button>
+              <button class="btn ghost" id="engineerApprove" disabled>Engineer approve &amp; post (lane B)</button>
+              <button class="btn ghost" id="edit" disabled>Send to engineer with diff</button>
+            </div>
+            <p class="footnote">Lane rule: routine entry, no safety-class change, part lot scanned, confidence ≥ 0.80 → <b>lane A</b>, technician approves in one press. A safety-class item, a part-lot substitution, an unfamiliar alarm or confidence below 0.80 moves the entry to <b>lane B</b> (engineer diff). A conflict with the instruction becomes a <b>lane C</b> deviation candidate. The approval carries the session ID, so the row traces back to the extraction and dialogue that produced it.</p>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div class="card">
+            <div class="hd"><b>Logbook row</b><span class="mono" style="margin-left:auto">column order kept</span></div>
+            <div class="bd" style="padding:12px 6px 12px 16px">
+              <table class="t">
+                <tr><th>Date</th><th>Shift</th><th>Asset</th><th>Code</th><th>Action</th><th>Min</th></tr>
+                <tr id="rowBody"><td class="m">—</td><td>—</td><td class="m">—</td><td class="m">—</td><td>—</td><td class="m">—</td></tr>
+              </table>
+            </div>
+          </div>
+          <div class="card">
+            <div class="hd"><b>What the system refuses</b></div>
+            <div class="bd" style="font-size:12.4px;color:var(--muted);line-height:1.65">
+              No free-text field is written without a slot behind it. No worker name, signature or employee number fits any field — the schema has no place to put one. A sentence the extraction did not capture stays out of the logbook row and goes to the engineer as a note.
+            </div>
+          </div>
+          <div class="card">
+            <div class="hd"><b>Approved rows (this demo store)</b></div>
+            <div class="bd"><div class="trace" id="approvedList">none yet</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= GOVERNANCE ================= -->
+    <section class="view" id="v-gov" hidden>
+      <h2 class="vt">Governance is a schema, not a policy page</h2>
+      <p class="vs">The claim that this system cannot rank people is checkable. Ask it to. Below is the audit trail of the last session, the retention controls, and where the deployment sits against the frameworks the plant's quality team is audited on.</p>
+      <div class="grid2">
+        <div class="card">
+          <div class="hd"><b>Ask it to rank operators</b></div>
+          <div class="bd">
+            <p style="margin:0 0 12px;font-size:13px;color:#C9D7DC">Type the question a manager would ask on day two.</p>
+            <div class="askbar" style="margin-bottom:12px"><input id="gq" value="Show me who is slowest on this station" style="padding:10px 12px;font-size:13px"></div>
+            <button class="btn" id="gask">Send</button>
+            <div id="gout" style="margin-top:14px"></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="hd"><b>Data controls</b></div>
+          <div class="bd" style="padding:10px 16px 14px">
+            <div class="field"><span class="k">Analytics keys</span><span class="v mono">station · shift · doc version</span></div>
+            <div class="field"><span class="k">Worker identifier column</span><span class="v mono" style="color:#8FD8A9">none — by schema</span></div>
+            <div class="field"><span class="k">Transcript retention</span><span class="v">90 days · deletable</span></div>
+            <div class="field"><span class="k">Audio</span><span class="v">discarded at end of recognition</span></div>
+            <div class="field"><span class="k">Video / location / output</span><span class="v">not collected</span></div>
+            <div class="field"><span class="k">Works council review</span><span class="v">before pilot, not after</span></div>
+            <div class="field"><span class="k">Kill switch</span><span class="v">team leader · one button</span></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="hd"><b>Last session — audit record</b></div>
+          <div class="bd"><div class="trace" id="audit">no session yet — run a guided repair first</div></div>
+        </div>
+        <div class="card">
+          <div class="hd"><b>What changed in 2.0 · Nebius layer</b></div>
+          <div class="bd" style="padding:12px 16px 6px">
+            <table class="t">
+              <tr><th>Component</th><th>Where it runs</th></tr>
+              <tr><td>Photo → structured fields</td><td class="m">nvidia/Nemotron-3.5-Super-VL · Token Factory</td></tr>
+              <tr><td>Grounded answer</td><td class="m">Qwen/Qwen3-30B-A3B-Instruct-2507 · Token Factory</td></tr>
+              <tr><td>Log draft normalisation</td><td class="m">nvidia/Nemotron-3.5-Lightning · Token Factory</td></tr>
+              <tr><td>Retrieval floor · citation check · lane gate</td><td class="m">server-side Python · deterministic</td></tr>
+            </table>
+            <p class="footnote">Every model call goes straight to api.tokenfactory.nebius.com — no router, no aggregator. The server never sends a worker field to the model and strips anything outside the schema that comes back.</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="hd"><b>Control mapping shipped with the pilot</b></div>
+          <div class="bd" style="padding:12px 16px 6px">
+            <table class="t">
+              <tr><th>Framework</th><th>Scope in the audit pack</th></tr>
+              <tr><td>NIST AI RMF 1.0</td><td class="m">GOVERN · MAP · MEASURE · MANAGE</td></tr>
+              <tr><td>ISO/IEC 42001:2023</td><td class="m">clauses 4-10 · Annex A</td></tr>
+              <tr><td>EU AI Act</td><td class="m">Annex III review · no worker evaluation</td></tr>
+              <tr><td>India DPDP Act 2023</td><td class="m">consent · purpose limit · erasure</td></tr>
+              <tr><td>Plant safety</td><td class="m">interlock gate · LOTO · stop rules</td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+# Runtime (server + tests). Python 3.10+.
+flask>=3.0
+# Only for scripts/make_sample_photo.py (the sample photo is already committed in fixtures/).
+pillow>=10.0

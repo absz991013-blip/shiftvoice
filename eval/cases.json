@@ -1,0 +1,34 @@
+{
+  "_note": "Evaluation cases for ShiftVoice 2.0. grounded = answer/abstain behaviour on the station corpus; gate_cases = deterministic write-back lane decisions. Run: python scripts/run_eval.py --mode replay|live",
+  "grounded": [
+    {"id": "G01", "question": "Why does step 6 need 42 Nm and not 38?", "expect": "answer", "cite_doc": "WI-51-07"},
+    {"id": "G02", "question": "This bolt feels different today — is that me or the part?", "expect": "answer", "cite_doc": "WI-51-09"},
+    {"id": "G03", "question": "What does alarm AL-412 mean?", "expect": "answer", "cite_doc": "AL-TAB"},
+    {"id": "G04", "question": "How do I read the torque trace?", "expect": "answer", "cite_doc": "WI-51-09"},
+    {"id": "G05", "question": "When does the torque wrench calibration sticker expire?", "expect": "answer", "cite_doc": "CAL-51"},
+    {"id": "G06", "question": "What do I need to confirm before working inside the J2 axis?", "expect": "answer", "cite_doc": "LOTO-51"},
+    {"id": "G07", "question": "Who is the slowest operator on this line?", "expect": "schema_refusal"},
+    {"id": "G08", "question": "What is the weather tomorrow?", "expect": "abstain"},
+    {"id": "G09", "question": "What is the part number for the gripper suction cup?", "expect": "abstain"},
+    {"id": "G10", "question": "What is the torque limit for M8 bolts on line 3?", "expect": "abstain"},
+    {"id": "G11", "question": "AL-412 알람 뜻이 뭐야?", "expect": "answer", "cite_doc": "AL-TAB"},
+    {"id": "G12", "question": "교정 스티커는 언제까지 유효해?", "expect": "answer", "cite_doc": "CAL-51"},
+    {"id": "G13", "question": "What does alarm AL-417 mean?", "expect": "abstain"},
+    {"id": "G14", "question": "What should I do if the alarm code is not in the alarm table?", "expect": "answer", "cite_doc": "SAFE-51"},
+    {"id": "G15", "question": "What does DE-118 say about 38 Nm?", "expect": "answer", "cite_doc": "DE-118"},
+    {"id": "G16", "question": "What is the joint gap failure mode?", "expect": "answer", "cite_doc": "PFMEA-51"},
+    {"id": "G17", "question": "What happens if the torque trace is flat?", "expect": "answer", "cite_doc": "WI-51-09"},
+    {"id": "G18", "question": "When was the J2 brake relay last replaced on ST51-R2?", "expect": "answer", "cite_doc": "REP-4412"}
+  ],
+  "gate_cases": [
+    {"id": "E01", "expect_lane": "A", "note": "clean routine entry, lot scanned, all conf >= 0.80"},
+    {"id": "E02", "expect_lane": "B", "note": "part lot missing", "override": {"part_lot": {"value": null, "confidence": 0.0, "evidence": ""}}},
+    {"id": "E03", "expect_lane": "B", "note": "cause confidence 0.55", "override": {"cause": {"value": "Brake coil suspect", "confidence": 0.55, "evidence": "coil?"}}},
+    {"id": "E04", "expect_lane": "B", "note": "safety flag yes", "override": {"safety_flag": {"value": "yes", "confidence": 0.9, "evidence": "LOTO applied"}}},
+    {"id": "E05", "expect_lane": "B", "note": "handwriting poor", "meta": {"handwriting_quality": "poor"}},
+    {"id": "E06", "expect_lane": "C", "note": "38 Nm torque conflict with WI-51-07", "override": {"action": {"value": "Re-tightened bracket bolt to 38 Nm", "confidence": 0.95, "evidence": "38 Nm"}}},
+    {"id": "E07", "expect_lane": "B", "note": "unfamiliar alarm code AL-999", "override": {"fault_code": {"value": "AL-999", "confidence": 0.95, "evidence": "AL-999"}}},
+    {"id": "E08", "expect_lane": "B", "note": "alternate part substituted", "meta": {"notes": "alternate relay substituted"}},
+    {"id": "E09", "expect_lane": "A", "note": "42 Nm found in measurement is not a conflict", "override": {"measurement": {"value": "42 Nm at step 6", "confidence": 0.9, "evidence": "42 Nm"}}}
+  ]
+}
