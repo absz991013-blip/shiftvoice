@@ -111,6 +111,10 @@ evaluation: [`docs/EVALUATION.md`](docs/EVALUATION.md).
 
 ## Quickstart
 
+**Try it in a browser (no install):** <https://absz991013-blip.github.io/shiftvoice/demo/> — a static preview of the
+same console running on recorded replay responses (labelled `REPLAY · no API call`; no key exists on that page). The
+live Token Factory path runs from this repository as below.
+
 ```bash
 pip install -r requirements.txt          # flask (pillow only for regenerating the sample photo)
 
@@ -133,6 +137,7 @@ python -m unittest tests.test_nebius_client tests.test_retrieval_guard tests.tes
 python scripts/run_eval.py --mode replay            # 18/18 grounded + 9/9 gate cases
 # Playwright UI smoke (needs a chromium that Playwright can launch):
 python tests/test_ui_smoke.py                       # 20 checks, 0 console errors → proof/ui/*.png
+python tests/test_static_demo.py                    # 15 checks against the static Pages demo → 0 console errors
 ```
 
 ### After the API key is issued
@@ -197,12 +202,12 @@ the credits during public demo exposure.
 ```
 server/       app · pipeline · nebius_client · prompts · schemas · corpus · retrieval · guard · store · config
 web/          index.html · styles.css · app.js      ShiftVoice 2.0 console
-tests/        test_nebius_client · test_retrieval_guard · test_pipeline_mock · test_api · test_ui_smoke · fakes
+tests/        test_nebius_client · test_retrieval_guard · test_pipeline_mock · test_api · test_ui_smoke · test_static_demo · fakes
 fixtures/     replay.json · sample_log_shift_b.jpg (synthetic)
 eval/         cases.json (18 grounded + 9 gate cases)
-scripts/      live_probe.py · run_eval.py · make_sample_photo.py
-proof/        eval-replay-2026-12-20.json · ui/01…12.png (20-check smoke screenshots)
-docs/         ARCHITECTURE.md · GUARDS.md · EVALUATION.md
+scripts/      live_probe.py · run_eval.py · make_sample_photo.py · record_replay_transcript.py
+proof/        eval-replay-*.json · ui/01…12.png (20-check smoke screenshots)
+docs/         ARCHITECTURE.md · GUARDS.md · EVALUATION.md · demo/ (GitHub Pages static replay preview)
 ```
 
 ## Honest status (2026-12-31)

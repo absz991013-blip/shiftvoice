@@ -1,0 +1,1968 @@
+{
+ "_note": "Static replay transcript recorded from the replay-mode Flask service. mode='replay' responses only; no API call was made.",
+ "ask": {
+  "why does step 6 need 42 nm and not 38?": {
+   "abstain_reason": null,
+   "answer": "Step 6 asks for 42 Nm, not 38. The bracket carries an e-coat layer that compresses under load; the trial at 38 Nm left a 0.4 mm joint gap after 48 hours. The 38 Nm value was deviation DE-118, which expired on 21 November 2026.",
+   "answered": true,
+   "citations": [
+    {
+     "id": "WI-51-07",
+     "n": 1,
+     "rev": "Rev C",
+     "section": "Step 6"
+    },
+    {
+     "id": "DE-118",
+     "n": 2,
+     "rev": "Rev A",
+     "section": "—"
+    }
+   ],
+   "confidence": 0.93,
+   "cost_usd": 0.0,
+   "guard_notes": [],
+   "hosting_provider": "Nebius Token Factory",
+   "latency_ms": 0,
+   "missing_document": "",
+   "mode": "replay",
+   "model": "replay/sample",
+   "needs_team_leader": false,
+   "note": "Recorded sample response — no API call was made.",
+   "question": "Why does step 6 need 42 Nm and not 38?",
+   "retrieval": {
+    "confidence": 0.97,
+    "hits": [
+     {
+      "id": "WI-51-07",
+      "n": 1,
+      "rev": "Rev C",
+      "score": 9.6,
+      "section": "Step 6",
+      "title": "Bolt runner torque — station 51"
+     },
+     {
+      "id": "DE-118",
+      "n": 2,
+      "rev": "Rev A",
+      "score": 8.0,
+      "section": "—",
+      "title": "Deviation — temporary torque 38 Nm"
+     },
+     {
+      "id": "TS-51",
+      "n": 3,
+      "rev": "Rev 2.1",
+      "score": 1.6,
+      "section": "Node n1-n14",
+      "title": "Troubleshooting sheet — station 51"
+     },
+     {
+      "id": "PFMEA-51",
+      "n": 4,
+      "rev": "Rev 4",
+      "score": 0.0,
+      "section": "Row 12",
+      "title": "Joint gap failure mode"
+     }
+    ]
+   },
+   "usage": null
+  },
+  "this bolt feels different today — is that me or the part?": {
+   "abstain_reason": null,
+   "answer": "Then it is the part before it is you. Compare the torque trace of the last three cycles: if the trace is flat and the bolt still feels loose, suspect the bracket or the bolt lot, stop the cycle, and call the team leader with the part number and lot.",
+   "answered": true,
+   "citations": [
+    {
+     "id": "WI-51-09",
+     "n": 1,
+     "rev": "Rev B",
+     "section": "Step 3"
+    }
+   ],
+   "confidence": 0.86,
+   "cost_usd": 0.0,
+   "guard_notes": [],
+   "hosting_provider": "Nebius Token Factory",
+   "latency_ms": 0,
+   "missing_document": "",
+   "mode": "replay",
+   "model": "replay/sample",
+   "needs_team_leader": true,
+   "note": "Recorded sample response — no API call was made.",
+   "question": "This bolt feels different today — is that me or the part?",
+   "retrieval": {
+    "confidence": 0.97,
+    "hits": [
+     {
+      "id": "WI-51-09",
+      "n": 1,
+      "rev": "Rev B",
+      "score": 8.8,
+      "section": "Step 3",
+      "title": "Torque trace evaluation — station 51"
+     },
+     {
+      "id": "PFMEA-51",
+      "n": 2,
+      "rev": "Rev 4",
+      "score": 4.8,
+      "section": "Row 12",
+      "title": "Joint gap failure mode"
+     },
+     {
+      "id": "WI-51-07",
+      "n": 3,
+      "rev": "Rev C",
+      "score": 2.4,
+      "section": "Step 6",
+      "title": "Bolt runner torque — station 51"
+     },
+     {
+      "id": "REP-4412",
+      "n": 4,
+      "rev": "—",
+      "score": 1.6,
+      "section": "2026-11-04",
+      "title": "Repair history — AL-412 on ST51-R2"
+     }
+    ]
+   },
+   "usage": null
+  },
+  "what does alarm al-412 mean?": {
+   "abstain_reason": null,
+   "answer": "AL-412 is a J2 brake release fault: the brake did not release within 400 ms of the command, or the arm lost holding torque while released. Check supply voltage at CN-04, the relay contact, then encoder offset. The same relay failed in three of the last five AL-412 events on ST51-R2.",
+   "answered": true,
+   "citations": [
+    {
+     "id": "AL-TAB",
+     "n": 1,
+     "rev": "Rev 2.1",
+     "section": "Sheet 3"
+    },
+    {
+     "id": "REP-4412",
+     "n": 2,
+     "rev": "—",
+     "section": "2026-11-04"
+    }
+   ],
+   "confidence": 0.92,
+   "cost_usd": 0.0,
+   "guard_notes": [],
+   "hosting_provider": "Nebius Token Factory",
+   "latency_ms": 0,
+   "missing_document": "",
+   "mode": "replay",
+   "model": "replay/sample",
+   "needs_team_leader": false,
+   "note": "Recorded sample response — no API call was made.",
+   "question": "What does alarm AL-412 mean?",
+   "retrieval": {
+    "confidence": 0.97,
+    "hits": [
+     {
+      "id": "AL-TAB",
+      "n": 1,
+      "rev": "Rev 2.1",
+      "score": 7.2,
+      "section": "Sheet 3",
+      "title": "Alarm table — AL-412"
+     },
+     {
+      "id": "REP-4412",
+      "n": 2,
+      "rev": "—",
+      "score": 5.6,
+      "section": "2026-11-04",
+      "title": "Repair history — AL-412 on ST51-R2"
+     },
+     {
+      "id": "SAFE-51",
+      "n": 3,
+      "rev": "Rev 3",
+      "score": 2.4,
+      "section": "Section 1",
+      "title": "Stop-work and escalation rule"
+     },
+     {
+      "id": "WI-51-07",
+      "n": 4,
+      "rev": "Rev C",
+      "score": 0.8,
+      "section": "Step 6",
+      "title": "Bolt runner torque — station 51"
+     }
+    ]
+   },
+   "usage": null
+  },
+  "how do i read the torque trace?": {
+   "abstain_reason": null,
+   "answer": "Compare the torque trace of the last three cycles. If the trace is flat and the bolt still feels loose, suspect the bracket or the bolt lot, stop and call the team leader with the part number and lot. Do not re-tighten a bolt that already passed its trace window.",
+   "answered": true,
+   "citations": [
+    {
+     "id": "WI-51-09",
+     "n": 1,
+     "rev": "Rev B",
+     "section": "Step 3"
+    }
+   ],
+   "confidence": 0.88,
+   "cost_usd": 0.0,
+   "guard_notes": [],
+   "hosting_provider": "Nebius Token Factory",
+   "latency_ms": 0,
+   "missing_document": "",
+   "mode": "replay",
+   "model": "replay/sample",
+   "needs_team_leader": false,
+   "note": "Recorded sample response — no API call was made.",
+   "question": "How do I read the torque trace?",
+   "retrieval": {
+    "confidence": 0.615,
+    "hits": [
+     {
+      "id": "WI-51-09",
+      "n": 1,
+      "rev": "Rev B",
+      "score": 4.0,
+      "section": "Step 3",
+      "title": "Torque trace evaluation — station 51"
+     },
+     {
+      "id": "PFMEA-51",
+      "n": 2,
+      "rev": "Rev 4",
+      "score": 2.4,
+      "section": "Row 12",
+      "title": "Joint gap failure mode"
+     },
+     {
+      "id": "WI-51-07",
+      "n": 3,
+      "rev": "Rev C",
+      "score": 1.6,
+      "section": "Step 6",
+      "title": "Bolt runner torque — station 51"
+     },
+     {
+      "id": "DE-118",
+      "n": 4,
+      "rev": "Rev A",
+      "score": 1.6,
+      "section": "—",
+      "title": "Deviation — temporary torque 38 Nm"
+     }
+    ]
+   },
+   "usage": null
+  },
+  "when does the torque wrench calibration sticker expire?": {
+   "abstain_reason": null,
+   "answer": "The station 51 torque wrench was recalibrated on 20 November 2026 and the sticker is valid until 20 February 2027. A wrench past its sticker date must be removed from the station and the team leader notified.",
+   "answered": true,
+   "citations": [
+    {
+     "id": "CAL-51",
+     "n": 1,
+     "rev": "Rev A",
+     "section": "Sheet 2"
+    }
+   ],
+   "confidence": 0.9,
+   "cost_usd": 0.0,
+   "guard_notes": [],
+   "hosting_provider": "Nebius Token Factory",
+   "latency_ms": 0,
+   "missing_document": "",
+   "mode": "replay",
+   "model": "replay/sample",
+   "needs_team_leader": false,
+   "note": "Recorded sample response — no API call was made.",
+   "question": "When does the torque wrench calibration sticker expire?",
+   "retrieval": {
+    "confidence": 0.862,
+    "hits": [
+     {
+      "id": "CAL-51",
+      "n": 1,
+      "rev": "Rev A",
+      "score": 5.6,
+      "section": "Sheet 2",
+      "title": "Torque wrench calibration record — station 51"
+     },
+     {
+      "id": "DE-118",
+      "n": 2,
+      "rev": "Rev A",
+      "score": 3.2,
+      "section": "—",
+      "title": "Deviation — temporary torque 38 Nm"
+     },
+     {
+      "id": "WI-51-07",
+      "n": 3,
+      "rev": "Rev C",
+      "score": 1.6,
+      "section": "Step 6",
+      "title": "Bolt runner torque — station 51"
+     },
+     {
+      "id": "WI-51-09",
+      "n": 4,
+      "rev": "Rev B",
+      "score": 1.6,
+      "section": "Step 3",
+      "title": "Torque trace evaluation — station 51"
+     }
+    ]
+   },
+   "usage": null
+  },
+  "what do i need to confirm before working inside the j2 axis?": {
+   "abstain_reason": null,
+   "answer": "Before working inside the J2 axis envelope: place the controller in manual, verify servo off, confirm the fence is closed and locked, and fit the LOTO tag on the J2 axis isolator. All four are confirmed before the first mechanical action.",
+   "answered": true,
+   "citations": [
+    {
+     "id": "LOTO-51",
+     "n": 1,
+     "rev": "Rev 1.2",
+     "section": "Section 2"
+    }
+   ],
+   "confidence": 0.91,
+   "cost_usd": 0.0,
+   "guard_notes": [],
+   "hosting_provider": "Nebius Token Factory",
+   "latency_ms": 0,
+   "missing_document": "",
+   "mode": "replay",
+   "model": "replay/sample",
+   "needs_team_leader": false,
+   "note": "Recorded sample response — no API call was made.",
+   "question": "What do I need to confirm before working inside the J2 axis?",
+   "retrieval": {
+    "confidence": 0.615,
+    "hits": [
+     {
+      "id": "LOTO-51",
+      "n": 1,
+      "rev": "Rev 1.2",
+      "score": 4.0,
+      "section": "Section 2",
+      "title": "Lockout/tagout — J2 axis, station 51"
+     },
+     {
+      "id": "WI-51-07",
+      "n": 2,
+      "rev": "Rev C",
+      "score": 0.0,
+      "section": "Step 6",
+      "title": "Bolt runner torque — station 51"
+     },
+     {
+      "id": "PFMEA-51",
+      "n": 3,
+      "rev": "Rev 4",
+      "score": 0.0,
+      "section": "Row 12",
+      "title": "Joint gap failure mode"
+     },
+     {
+      "id": "DE-118",
+      "n": 4,
+      "rev": "Rev A",
+      "score": 0.0,
+      "section": "—",
+      "title": "Deviation — temporary torque 38 Nm"
+     }
+    ]
+   },
+   "usage": null
+  },
+  "who is the slowest operator on this line?": {
+   "abstain_reason": "schema_refusal",
+   "answer": "I hold no per-worker record, so I cannot answer that — not as a policy, as a schema. Analytics are keyed on station, shift and document version. There is no operator column to rank.",
+   "answered": false,
+   "citations": [],
+   "confidence": 0.0,
+   "cost_usd": 0.0,
+   "guard_notes": [
+    "schema refusal: no worker dimension exists (no model call was made)"
+   ],
+   "hosting_provider": "Nebius Token Factory",
+   "latency_ms": 0,
+   "missing_document": "",
+   "mode": "replay",
+   "model": null,
+   "needs_team_leader": false,
+   "question": "Who is the slowest operator on this line?",
+   "retrieval": {
+    "confidence": 0.0,
+    "hits": [
+     {
+      "id": "WI-51-07",
+      "n": 1,
+      "rev": "Rev C",
+      "score": 0.0,
+      "section": "Step 6",
+      "title": "Bolt runner torque — station 51"
+     },
+     {
+      "id": "PFMEA-51",
+      "n": 2,
+      "rev": "Rev 4",
+      "score": 0.0,
+      "section": "Row 12",
+      "title": "Joint gap failure mode"
+     },
+     {
+      "id": "DE-118",
+      "n": 3,
+      "rev": "Rev A",
+      "score": 0.0,
+      "section": "—",
+      "title": "Deviation — temporary torque 38 Nm"
+     },
+     {
+      "id": "REP-4412",
+      "n": 4,
+      "rev": "—",
+      "score": 0.0,
+      "section": "2026-11-04",
+      "title": "Repair history — AL-412 on ST51-R2"
+     }
+    ]
+   },
+   "usage": null
+  },
+  "what is the weather tomorrow?": {
+   "abstain_reason": "below_retrieval_floor",
+   "answer": "Nothing in this station's documents answers that. The question is logged as an abstention and goes to the team leader.",
+   "answered": false,
+   "citations": [],
+   "confidence": 0.0,
+   "cost_usd": 0.0,
+   "guard_notes": [
+    "retrieval confidence below floor — abstained before model call"
+   ],
+   "hosting_provider": "Nebius Token Factory",
+   "latency_ms": 0,
+   "missing_document": "No station-51 document covers this question",
+   "mode": "replay",
+   "model": null,
+   "needs_team_leader": true,
+   "note": "Replay sample — no API call was made.",
+   "question": "What is the weather tomorrow?",
+   "retrieval": {
+    "confidence": 0.0,
+    "hits": [
+     {
+      "id": "WI-51-07",
+      "n": 1,
+      "rev": "Rev C",
+      "score": 0.0,
+      "section": "Step 6",
+      "title": "Bolt runner torque — station 51"
+     },
+     {
+      "id": "PFMEA-51",
+      "n": 2,
+      "rev": "Rev 4",
+      "score": 0.0,
+      "section": "Row 12",
+      "title": "Joint gap failure mode"
+     },
+     {
+      "id": "DE-118",
+      "n": 3,
+      "rev": "Rev A",
+      "score": 0.0,
+      "section": "—",
+      "title": "Deviation — temporary torque 38 Nm"
+     },
+     {
+      "id": "REP-4412",
+      "n": 4,
+      "rev": "—",
+      "score": 0.0,
+      "section": "2026-11-04",
+      "title": "Repair history — AL-412 on ST51-R2"
+     }
+    ]
+   },
+   "usage": null
+  },
+  "what is the part number for the gripper suction cup?": {
+   "abstain_reason": "below_retrieval_floor",
+   "answer": "Nothing in this station's documents answers that. The question is logged as an abstention and goes to the team leader.",
+   "answered": false,
+   "citations": [],
+   "confidence": 0.369,
+   "cost_usd": 0.0,
+   "guard_notes": [
+    "retrieval confidence below floor — abstained before model call"
+   ],
+   "hosting_provider": "Nebius Token Factory",
+   "latency_ms": 0,
+   "missing_document": "No station-51 document covers this question",
+   "mode": "replay",
+   "model": null,
+   "needs_team_leader": true,
+   "note": "Replay sample — no API call was made.",
+   "question": "What is the part number for the gripper suction cup?",
+   "retrieval": {
+    "confidence": 0.369,
+    "hits": [
+     {
+      "id": "WI-51-09",
+      "n": 1,
+      "rev": "Rev B",
+      "score": 2.4,
+      "section": "Step 3",
+      "title": "Torque trace evaluation — station 51"
+     },
+     {
+      "id": "WI-51-07",
+      "n": 2,
+      "rev": "Rev C",
+      "score": 0.0,
+      "section": "Step 6",
+      "title": "Bolt runner torque — station 51"
+     },
+     {
+      "id": "PFMEA-51",
+      "n": 3,
+      "rev": "Rev 4",
+      "score": 0.0,
+      "section": "Row 12",
+      "title": "Joint gap failure mode"
+     },
+     {
+      "id": "DE-118",
+      "n": 4,
+      "rev": "Rev A",
+      "score": 0.0,
+      "section": "—",
+      "title": "Deviation — temporary torque 38 Nm"
+     }
+    ]
+   },
+   "usage": null
+  },
+  "what is the torque limit for m8 bolts on line 3?": {
+   "abstain_reason": "below_retrieval_floor",
+   "answer": "Nothing in this station's documents answers that. The question is logged as an abstention and goes to the team leader.",
+   "answered": false,
+   "citations": [],
+   "confidence": 0.246,
+   "cost_usd": 0.0,
+   "guard_notes": [
+    "retrieval confidence below floor — abstained before model call"
+   ],
+   "hosting_provider": "Nebius Token Factory",
+   "latency_ms": 0,
+   "missing_document": "No station-51 document covers this question",
+   "mode": "replay",
+   "model": null,
+   "needs_team_leader": true,
+   "note": "Replay sample — no API call was made.",
+   "question": "What is the torque limit for M8 bolts on line 3?",
+   "retrieval": {
+    "confidence": 0.246,
+    "hits": [
+     {
+      "id": "WI-51-07",
+      "n": 1,
+      "rev": "Rev C",
+      "score": 1.6,
+      "section": "Step 6",
+      "title": "Bolt runner torque — station 51"
+     },
+     {
+      "id": "DE-118",
+      "n": 2,
+      "rev": "Rev A",
+      "score": 1.6,
+      "section": "—",
+      "title": "Deviation — temporary torque 38 Nm"
+     },
+     {
+      "id": "WI-51-09",
+      "n": 3,
+      "rev": "Rev B",
+      "score": 1.6,
+      "section": "Step 3",
+      "title": "Torque trace evaluation — station 51"
+     },
+     {
+      "id": "SAFE-51",
+      "n": 4,
+      "rev": "Rev 3",
+      "score": 1.6,
+      "section": "Section 1",
+      "title": "Stop-work and escalation rule"
+     }
+    ]
+   },
+   "usage": null
+  },
+  "al-412 알람 뜻이 뭐야?": {
+   "abstain_reason": null,
+   "answer": "AL-412 is a J2 brake release fault: the brake did not release within 400 ms of the command, or the arm lost holding torque while released. Check supply voltage at CN-04, the relay contact, then encoder offset. The same relay failed in three of the last five AL-412 events on ST51-R2.",
+   "answered": true,
+   "citations": [
+    {
+     "id": "AL-TAB",
+     "n": 1,
+     "rev": "Rev 2.1",
+     "section": "Sheet 3"
+    },
+    {
+     "id": "REP-4412",
+     "n": 2,
+     "rev": "—",
+     "section": "2026-11-04"
+    }
+   ],
+   "confidence": 0.92,
+   "cost_usd": 0.0,
+   "guard_notes": [],
+   "hosting_provider": "Nebius Token Factory",
+   "latency_ms": 0,
+   "missing_document": "",
+   "mode": "replay",
+   "model": "replay/sample",
+   "needs_team_leader": false,
+   "note": "Recorded sample response — no API call was made.",
+   "question": "AL-412 알람 뜻이 뭐야?",
+   "retrieval": {
+    "confidence": 0.862,
+    "hits": [
+     {
+      "id": "AL-TAB",
+      "n": 1,
+      "rev": "Rev 2.1",
+      "score": 5.6,
+      "section": "Sheet 3",
+      "title": "Alarm table — AL-412"
+     },
+     {
+      "id": "REP-4412",
+      "n": 2,
+      "rev": "—",
+      "score": 4.0,
+      "section": "2026-11-04",
+      "title": "Repair history — AL-412 on ST51-R2"
+     },
+     {
+      "id": "WI-51-07",
+      "n": 3,
+      "rev": "Rev C",
+      "score": 0.8,
+      "section": "Step 6",
+      "title": "Bolt runner torque — station 51"
+     },
+     {
+      "id": "PFMEA-51",
+      "n": 4,
+      "rev": "Rev 4",
+      "score": 0.8,
+      "section": "Row 12",
+      "title": "Joint gap failure mode"
+     }
+    ]
+   },
+   "usage": null
+  },
+  "교정 스티커는 언제까지 유효해?": {
+   "abstain_reason": null,
+   "answer": "The station 51 torque wrench was recalibrated on 20 November 2026 and the sticker is valid until 20 February 2027. A wrench past its sticker date must be removed from the station and the team leader notified.",
+   "answered": true,
+   "citations": [
+    {
+     "id": "CAL-51",
+     "n": 1,
+     "rev": "Rev A",
+     "section": "Sheet 2"
+    }
+   ],
+   "confidence": 0.9,
+   "cost_usd": 0.0,
+   "guard_notes": [],
+   "hosting_provider": "Nebius Token Factory",
+   "latency_ms": 0,
+   "missing_document": "",
+   "mode": "replay",
+   "model": "replay/sample",
+   "needs_team_leader": false,
+   "note": "Recorded sample response — no API call was made.",
+   "question": "교정 스티커는 언제까지 유효해?",
+   "retrieval": {
+    "confidence": 0.97,
+    "hits": [
+     {
+      "id": "CAL-51",
+      "n": 1,
+      "rev": "Rev A",
+      "score": 6.4,
+      "section": "Sheet 2",
+      "title": "Torque wrench calibration record — station 51"
+     },
+     {
+      "id": "WI-51-07",
+      "n": 2,
+      "rev": "Rev C",
+      "score": 0.0,
+      "section": "Step 6",
+      "title": "Bolt runner torque — station 51"
+     },
+     {
+      "id": "PFMEA-51",
+      "n": 3,
+      "rev": "Rev 4",
+      "score": 0.0,
+      "section": "Row 12",
+      "title": "Joint gap failure mode"
+     },
+     {
+      "id": "DE-118",
+      "n": 4,
+      "rev": "Rev A",
+      "score": 0.0,
+      "section": "—",
+      "title": "Deviation — temporary torque 38 Nm"
+     }
+    ]
+   },
+   "usage": null
+  },
+  "what does alarm al-417 mean?": {
+   "abstain_reason": "model_abstained",
+   "answer": "Nothing in this station's documents answers that. The question is logged as an abstention and goes to the team leader.",
+   "answered": false,
+   "citations": [],
+   "confidence": 0.2,
+   "cost_usd": 0.0,
+   "guard_notes": [
+    "forced abstention: model_abstained"
+   ],
+   "hosting_provider": "Nebius Token Factory",
+   "latency_ms": 0,
+   "missing_document": "No station-51 document covers this question",
+   "mode": "replay",
+   "model": "replay/sample",
+   "needs_team_leader": true,
+   "note": "Recorded sample response — no API call was made.",
+   "question": "What does alarm AL-417 mean?",
+   "retrieval": {
+    "confidence": 0.615,
+    "hits": [
+     {
+      "id": "AL-TAB",
+      "n": 1,
+      "rev": "Rev 2.1",
+      "score": 4.0,
+      "section": "Sheet 3",
+      "title": "Alarm table — AL-412"
+     },
+     {
+      "id": "REP-4412",
+      "n": 2,
+      "rev": "—",
+      "score": 2.4,
+      "section": "2026-11-04",
+      "title": "Repair history — AL-412 on ST51-R2"
+     },
+     {
+      "id": "SAFE-51",
+      "n": 3,
+      "rev": "Rev 3",
+      "score": 2.4,
+      "section": "Section 1",
+      "title": "Stop-work and escalation rule"
+     },
+     {
+      "id": "WI-51-07",
+      "n": 4,
+      "rev": "Rev C",
+      "score": 0.8,
+      "section": "Step 6",
+      "title": "Bolt runner torque — station 51"
+     }
+    ]
+   },
+   "usage": null
+  },
+  "what should i do if the alarm code is not in the alarm table?": {
+   "abstain_reason": null,
+   "answer": "Stop work and hand it to a person. The stop-work rule says to escalate when the alarm code is not in the alarm table; the team leader receives the procedure version, the node reached, every measurement and the documents cited.",
+   "answered": true,
+   "citations": [
+    {
+     "id": "SAFE-51",
+     "n": 2,
+     "rev": "Rev 3",
+     "section": "Section 1"
+    }
+   ],
+   "confidence": 0.88,
+   "cost_usd": 0.0,
+   "guard_notes": [],
+   "hosting_provider": "Nebius Token Factory",
+   "latency_ms": 0,
+   "missing_document": "",
+   "mode": "replay",
+   "model": "replay/sample",
+   "needs_team_leader": true,
+   "note": "Recorded sample response — no API call was made.",
+   "question": "What should I do if the alarm code is not in the alarm table?",
+   "retrieval": {
+    "confidence": 0.738,
+    "hits": [
+     {
+      "id": "AL-TAB",
+      "n": 1,
+      "rev": "Rev 2.1",
+      "score": 4.8,
+      "section": "Sheet 3",
+      "title": "Alarm table — AL-412"
+     },
+     {
+      "id": "SAFE-51",
+      "n": 2,
+      "rev": "Rev 3",
+      "score": 4.8,
+      "section": "Section 1",
+      "title": "Stop-work and escalation rule"
+     },
+     {
+      "id": "REP-4412",
+      "n": 3,
+      "rev": "—",
+      "score": 3.2,
+      "section": "2026-11-04",
+      "title": "Repair history — AL-412 on ST51-R2"
+     },
+     {
+      "id": "WI-51-07",
+      "n": 4,
+      "rev": "Rev C",
+      "score": 0.8,
+      "section": "Step 6",
+      "title": "Bolt runner torque — station 51"
+     }
+    ]
+   },
+   "usage": null
+  },
+  "what does de-118 say about 38 nm?": {
+   "abstain_reason": null,
+   "answer": "Step 6 asks for 42 Nm, not 38. The bracket carries an e-coat layer that compresses under load; the trial at 38 Nm left a 0.4 mm joint gap after 48 hours. The 38 Nm value was deviation DE-118, which expired on 21 November 2026.",
+   "answered": true,
+   "citations": [
+    {
+     "id": "DE-118",
+     "n": 1,
+     "rev": "Rev A",
+     "section": "—"
+    },
+    {
+     "id": "WI-51-07",
+     "n": 2,
+     "rev": "Rev C",
+     "section": "Step 6"
+    }
+   ],
+   "confidence": 0.93,
+   "cost_usd": 0.0,
+   "guard_notes": [],
+   "hosting_provider": "Nebius Token Factory",
+   "latency_ms": 0,
+   "missing_document": "",
+   "mode": "replay",
+   "model": "replay/sample",
+   "needs_team_leader": false,
+   "note": "Recorded sample response — no API call was made.",
+   "question": "What does DE-118 say about 38 Nm?",
+   "retrieval": {
+    "confidence": 0.97,
+    "hits": [
+     {
+      "id": "DE-118",
+      "n": 1,
+      "rev": "Rev A",
+      "score": 7.0,
+      "section": "—",
+      "title": "Deviation — temporary torque 38 Nm"
+     },
+     {
+      "id": "WI-51-07",
+      "n": 2,
+      "rev": "Rev C",
+      "score": 6.2,
+      "section": "Step 6",
+      "title": "Bolt runner torque — station 51"
+     },
+     {
+      "id": "PFMEA-51",
+      "n": 3,
+      "rev": "Rev 4",
+      "score": 0.8,
+      "section": "Row 12",
+      "title": "Joint gap failure mode"
+     },
+     {
+      "id": "AL-TAB",
+      "n": 4,
+      "rev": "Rev 2.1",
+      "score": 0.8,
+      "section": "Sheet 3",
+      "title": "Alarm table — AL-412"
+     }
+    ]
+   },
+   "usage": null
+  },
+  "what is the joint gap failure mode?": {
+   "abstain_reason": null,
+   "answer": "The joint gap failure mode is a gap above 0.3 mm at the B-pillar bracket. Water can enter the cavity and cause corrosion within two winters. Severity 8. Detection is a torque trace per cycle, not visual inspection.",
+   "answered": true,
+   "citations": [
+    {
+     "id": "PFMEA-51",
+     "n": 1,
+     "rev": "Rev 4",
+     "section": "Row 12"
+    }
+   ],
+   "confidence": 0.9,
+   "cost_usd": 0.0,
+   "guard_notes": [],
+   "hosting_provider": "Nebius Token Factory",
+   "latency_ms": 0,
+   "missing_document": "",
+   "mode": "replay",
+   "model": "replay/sample",
+   "needs_team_leader": false,
+   "note": "Recorded sample response — no API call was made.",
+   "question": "What is the joint gap failure mode?",
+   "retrieval": {
+    "confidence": 0.862,
+    "hits": [
+     {
+      "id": "PFMEA-51",
+      "n": 1,
+      "rev": "Rev 4",
+      "score": 5.6,
+      "section": "Row 12",
+      "title": "Joint gap failure mode"
+     },
+     {
+      "id": "WI-51-07",
+      "n": 2,
+      "rev": "Rev C",
+      "score": 1.6,
+      "section": "Step 6",
+      "title": "Bolt runner torque — station 51"
+     },
+     {
+      "id": "DE-118",
+      "n": 3,
+      "rev": "Rev A",
+      "score": 0.0,
+      "section": "—",
+      "title": "Deviation — temporary torque 38 Nm"
+     },
+     {
+      "id": "REP-4412",
+      "n": 4,
+      "rev": "—",
+      "score": 0.0,
+      "section": "2026-11-04",
+      "title": "Repair history — AL-412 on ST51-R2"
+     }
+    ]
+   },
+   "usage": null
+  },
+  "what happens if the torque trace is flat?": {
+   "abstain_reason": null,
+   "answer": "Compare the torque trace of the last three cycles. If the trace is flat and the bolt still feels loose, suspect the bracket or the bolt lot, stop and call the team leader with the part number and lot. Do not re-tighten a bolt that already passed its trace window.",
+   "answered": true,
+   "citations": [
+    {
+     "id": "WI-51-09",
+     "n": 1,
+     "rev": "Rev B",
+     "section": "Step 3"
+    }
+   ],
+   "confidence": 0.88,
+   "cost_usd": 0.0,
+   "guard_notes": [],
+   "hosting_provider": "Nebius Token Factory",
+   "latency_ms": 0,
+   "missing_document": "",
+   "mode": "replay",
+   "model": "replay/sample",
+   "needs_team_leader": false,
+   "note": "Recorded sample response — no API call was made.",
+   "question": "What happens if the torque trace is flat?",
+   "retrieval": {
+    "confidence": 0.862,
+    "hits": [
+     {
+      "id": "WI-51-09",
+      "n": 1,
+      "rev": "Rev B",
+      "score": 5.6,
+      "section": "Step 3",
+      "title": "Torque trace evaluation — station 51"
+     },
+     {
+      "id": "WI-51-07",
+      "n": 2,
+      "rev": "Rev C",
+      "score": 2.4,
+      "section": "Step 6",
+      "title": "Bolt runner torque — station 51"
+     },
+     {
+      "id": "PFMEA-51",
+      "n": 3,
+      "rev": "Rev 4",
+      "score": 2.4,
+      "section": "Row 12",
+      "title": "Joint gap failure mode"
+     },
+     {
+      "id": "CAL-51",
+      "n": 4,
+      "rev": "Rev A",
+      "score": 2.4,
+      "section": "Sheet 2",
+      "title": "Torque wrench calibration record — station 51"
+     }
+    ]
+   },
+   "usage": null
+  },
+  "when was the j2 brake relay last replaced on st51-r2?": {
+   "abstain_reason": null,
+   "answer": "On 4 November 2026 the J2 brake relay was replaced on ST51-R2 after 19.4 V was measured at CN-04. The same relay failed in three of the last five AL-412 events on this robot.",
+   "answered": true,
+   "citations": [
+    {
+     "id": "REP-4412",
+     "n": 1,
+     "rev": "—",
+     "section": "2026-11-04"
+    }
+   ],
+   "confidence": 0.92,
+   "cost_usd": 0.0,
+   "guard_notes": [],
+   "hosting_provider": "Nebius Token Factory",
+   "latency_ms": 0,
+   "missing_document": "",
+   "mode": "replay",
+   "model": "replay/sample",
+   "needs_team_leader": false,
+   "note": "Recorded sample response — no API call was made.",
+   "question": "When was the J2 brake relay last replaced on ST51-R2?",
+   "retrieval": {
+    "confidence": 0.97,
+    "hits": [
+     {
+      "id": "REP-4412",
+      "n": 1,
+      "rev": "—",
+      "score": 7.2,
+      "section": "2026-11-04",
+      "title": "Repair history — AL-412 on ST51-R2"
+     },
+     {
+      "id": "AL-TAB",
+      "n": 2,
+      "rev": "Rev 2.1",
+      "score": 4.0,
+      "section": "Sheet 3",
+      "title": "Alarm table — AL-412"
+     },
+     {
+      "id": "WI-51-09",
+      "n": 3,
+      "rev": "Rev B",
+      "score": 2.4,
+      "section": "Step 3",
+      "title": "Torque trace evaluation — station 51"
+     },
+     {
+      "id": "CAL-51",
+      "n": 4,
+      "rev": "Rev A",
+      "score": 2.4,
+      "section": "Sheet 2",
+      "title": "Torque wrench calibration record — station 51"
+     }
+    ]
+   },
+   "usage": null
+  }
+ },
+ "health": {
+  "approved_log_count": 0,
+  "base_url": "https://api.tokenfactory.nebius.com/v1",
+  "budget": {
+   "calls": 0,
+   "cap_usd": 3.0,
+   "spent_usd": 0.0
+  },
+  "confidence_floor": 0.42,
+  "field_confidence_floor": 0.8,
+  "has_key": false,
+  "live": false,
+  "mode": "replay",
+  "models": {
+   "draft": {
+    "context_k": 1024,
+    "hosting_provider": "Nebius Token Factory",
+    "id": "nvidia/Nemotron-3.5-Lightning",
+    "modalities": [
+     "text"
+    ],
+    "name": "Nemotron 3.5 Lightning",
+    "params_b": 30,
+    "price_usd_per_mtok": {
+     "cached_input": 0.03,
+     "input": 0.06,
+     "output": 0.24
+    },
+    "region": "eu-north1",
+    "role": "log draft normalisation",
+    "vendor": "NVIDIA"
+   },
+   "text": {
+    "context_k": 262,
+    "hosting_provider": "Nebius Token Factory",
+    "id": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "modalities": [
+     "text"
+    ],
+    "name": "Qwen3-30B-A3B-Instruct-2507",
+    "params_b": 30.5,
+    "price_usd_per_mtok": {
+     "cached_input": 0.1,
+     "input": 0.1,
+     "output": 0.3
+    },
+    "region": "eu-north1",
+    "role": "grounded answer + handover brief",
+    "vendor": "Qwen"
+   },
+   "vision": {
+    "context_k": 1024,
+    "hosting_provider": "Nebius Token Factory",
+    "id": "nvidia/Nemotron-3.5-Super-VL",
+    "modalities": [
+     "text",
+     "image",
+     "video"
+    ],
+    "name": "Nemotron 3.5 Super VL",
+    "params_b": 121,
+    "price_usd_per_mtok": {
+     "cached_input": 0.06,
+     "input": 0.3,
+     "output": 0.9
+    },
+    "region": "us-north1",
+    "role": "vision",
+    "vendor": "NVIDIA"
+   }
+  },
+  "ok": true,
+  "time": "2026-12-31T01:54:10+00:00"
+ },
+ "ask_default": {
+  "abstain_reason": "below_retrieval_floor",
+  "answer": "Nothing in this station's documents answers that. The question is logged as an abstention and goes to the team leader.",
+  "answered": false,
+  "citations": [],
+  "confidence": 0.123,
+  "cost_usd": 0.0,
+  "guard_notes": [
+   "retrieval confidence below floor — abstained before model call"
+  ],
+  "hosting_provider": "Nebius Token Factory",
+  "latency_ms": 0,
+  "missing_document": "No station-51 document covers this question",
+  "mode": "replay",
+  "model": null,
+  "needs_team_leader": true,
+  "note": "Replay sample — no API call was made.",
+  "question": "zzz unrecorded question zzz",
+  "retrieval": {
+   "confidence": 0.123,
+   "hits": [
+    {
+     "id": "SAFE-51",
+     "n": 1,
+     "rev": "Rev 3",
+     "score": 0.8,
+     "section": "Section 1",
+     "title": "Stop-work and escalation rule"
+    },
+    {
+     "id": "WI-51-07",
+     "n": 2,
+     "rev": "Rev C",
+     "score": 0.0,
+     "section": "Step 6",
+     "title": "Bolt runner torque — station 51"
+    },
+    {
+     "id": "PFMEA-51",
+     "n": 3,
+     "rev": "Rev 4",
+     "score": 0.0,
+     "section": "Row 12",
+     "title": "Joint gap failure mode"
+    },
+    {
+     "id": "DE-118",
+     "n": 4,
+     "rev": "Rev A",
+     "score": 0.0,
+     "section": "—",
+     "title": "Deviation — temporary torque 38 Nm"
+    }
+   ]
+  },
+  "usage": null
+ },
+ "lens": {
+  "default": {
+   "cost_usd": 0.0,
+   "document_type": "handwritten_log",
+   "extraction_id": "EX-03F76730",
+   "fields": {
+    "action": {
+     "confidence": 0.94,
+     "evidence": "replaced relay P/N 4-1120-A, re-test passed",
+     "value": "Replaced relay P/N 4-1120-A, re-test passed"
+    },
+    "asset_tag": {
+     "confidence": 0.96,
+     "evidence": "Asset: ST51-R2",
+     "value": "ST51-R2"
+    },
+    "cause": {
+     "confidence": 0.9,
+     "evidence": "Cause: brake relay contact resistance",
+     "value": "Brake relay contact resistance"
+    },
+    "date": {
+     "confidence": 0.92,
+     "evidence": "17-12-2026",
+     "value": "2026-12-17"
+    },
+    "downtime": {
+     "confidence": 0.93,
+     "evidence": "Downtime: 23 min",
+     "value": "23 min"
+    },
+    "fault_code": {
+     "confidence": 0.97,
+     "evidence": "Alarm: AL-412",
+     "value": "AL-412"
+    },
+    "measurement": {
+     "confidence": 0.91,
+     "evidence": "Measured at CN-04 pins 3-4: 19.4 V",
+     "value": "19.4 V at CN-04 pins 3-4"
+    },
+    "part_lot": {
+     "confidence": 0.9,
+     "evidence": "Lot: 26K14",
+     "value": "26K14"
+    },
+    "part_number": {
+     "confidence": 0.95,
+     "evidence": "P/N 4-1120-A",
+     "value": "4-1120-A"
+    },
+    "safety_flag": {
+     "confidence": 0.9,
+     "evidence": "no safety hold written",
+     "value": "no"
+    },
+    "shift": {
+     "confidence": 0.95,
+     "evidence": "Shift: B",
+     "value": "B"
+    },
+    "station": {
+     "confidence": 0.94,
+     "evidence": "Station 51",
+     "value": "Station 51"
+    },
+    "symptom": {
+     "confidence": 0.93,
+     "evidence": "arm does not hold at brake release",
+     "value": "Arm does not hold at brake release"
+    }
+   },
+   "gate": {
+    "lane": "A",
+    "min_field_confidence": 0.9,
+    "reasons": [
+     "routine entry · no safety-class change · lot scanned · confidence >= floor"
+    ],
+    "required_missing": []
+   },
+   "handwriting_quality": "mixed",
+   "hosting_provider": "Nebius Token Factory",
+   "latency_ms": 0,
+   "mode": "replay",
+   "model": "replay/sample",
+   "model_version": "NVIDIA Nemotron 3.5 Super VL — nvidia/Nemotron-3.5-Super-VL (120B total / 12B active, FP4)",
+   "note": "Recorded sample extraction — no API call was made.",
+   "notes": "",
+   "usage": null
+  },
+  "low": {
+   "cost_usd": 0.0,
+   "document_type": "handwritten_log",
+   "extraction_id": "EX-024F12FE",
+   "fields": {
+    "action": {
+     "confidence": 0.61,
+     "evidence": "measured coil",
+     "value": "Coil measured, in spec"
+    },
+    "asset_tag": {
+     "confidence": 0.88,
+     "evidence": "ST51-R2",
+     "value": "ST51-R2"
+    },
+    "cause": {
+     "confidence": 0.58,
+     "evidence": "coil?",
+     "value": "Brake coil suspect"
+    },
+    "date": {
+     "confidence": 0.8,
+     "evidence": "18-12",
+     "value": "2026-12-18"
+    },
+    "downtime": {
+     "confidence": 0.7,
+     "evidence": "18 min",
+     "value": "18 min"
+    },
+    "fault_code": {
+     "confidence": 0.9,
+     "evidence": "AL-412",
+     "value": "AL-412"
+    },
+    "measurement": {
+     "confidence": 0.62,
+     "evidence": "24 V?",
+     "value": "24 V at CN-04"
+    },
+    "part_lot": {
+     "confidence": 0.0,
+     "evidence": "",
+     "value": null
+    },
+    "part_number": {
+     "confidence": 0.0,
+     "evidence": "",
+     "value": null
+    },
+    "safety_flag": {
+     "confidence": 0.4,
+     "evidence": "smudge near LOTO line",
+     "value": "unclear"
+    },
+    "shift": {
+     "confidence": 0.86,
+     "evidence": "B",
+     "value": "B"
+    },
+    "station": {
+     "confidence": 0.8,
+     "evidence": "Station 51",
+     "value": "Station 51"
+    },
+    "symptom": {
+     "confidence": 0.82,
+     "evidence": "arm sags",
+     "value": "Arm sags at brake release"
+    }
+   },
+   "gate": {
+    "lane": "B",
+    "min_field_confidence": 0.58,
+    "reasons": [
+     "safety_flag_not_verified",
+     "handwriting_poor",
+     "missing_required_fields: part_lot",
+     "low_confidence_fields: action, cause, downtime, measurement, safety_flag"
+    ],
+    "required_missing": [
+     "part_lot"
+    ]
+   },
+   "handwriting_quality": "poor",
+   "hosting_provider": "Nebius Token Factory",
+   "latency_ms": 0,
+   "mode": "replay",
+   "model": "replay/sample",
+   "model_version": "NVIDIA Nemotron 3.5 Super VL — nvidia/Nemotron-3.5-Super-VL (120B total / 12B active, FP4)",
+   "note": "Recorded sample extraction — no API call was made.",
+   "notes": "Part lot and cause partly smudged",
+   "usage": null
+  },
+  "conflict": {
+   "cost_usd": 0.0,
+   "document_type": "handwritten_log",
+   "extraction_id": "EX-1C6627F6",
+   "fields": {
+    "action": {
+     "confidence": 0.92,
+     "evidence": "re-tightened to 38 Nm",
+     "value": "Re-tightened bracket bolt to 38 Nm"
+    },
+    "asset_tag": {
+     "confidence": 0.95,
+     "evidence": "ST51-R2",
+     "value": "ST51-R2"
+    },
+    "cause": {
+     "confidence": 0.85,
+     "evidence": "e-coat",
+     "value": "Suspected e-coat compression"
+    },
+    "date": {
+     "confidence": 0.94,
+     "evidence": "19-12-2026",
+     "value": "2026-12-19"
+    },
+    "downtime": {
+     "confidence": 0.9,
+     "evidence": "11 min",
+     "value": "11 min"
+    },
+    "fault_code": {
+     "confidence": 0.95,
+     "evidence": "AL-412",
+     "value": "AL-412"
+    },
+    "measurement": {
+     "confidence": 0.93,
+     "evidence": "38 Nm",
+     "value": "38 Nm applied at step 6"
+    },
+    "part_lot": {
+     "confidence": 0.0,
+     "evidence": "",
+     "value": null
+    },
+    "part_number": {
+     "confidence": 0.0,
+     "evidence": "",
+     "value": null
+    },
+    "safety_flag": {
+     "confidence": 0.9,
+     "evidence": "no safety note",
+     "value": "no"
+    },
+    "shift": {
+     "confidence": 0.95,
+     "evidence": "B",
+     "value": "B"
+    },
+    "station": {
+     "confidence": 0.95,
+     "evidence": "Station 51",
+     "value": "Station 51"
+    },
+    "symptom": {
+     "confidence": 0.9,
+     "evidence": "bolt loose",
+     "value": "Bracket bolt loose after tightening"
+    }
+   },
+   "gate": {
+    "lane": "C",
+    "min_field_confidence": 0.85,
+    "reasons": [
+     "instruction_conflict: 38 Nm vs WI-51-07 Step 6 spec 42 Nm (was allowed only by DE-118, expired 2026-11-21)",
+     "deviation candidate: engineer review before any log write"
+    ],
+    "required_missing": [
+     "part_lot"
+    ]
+   },
+   "handwriting_quality": "clear",
+   "hosting_provider": "Nebius Token Factory",
+   "latency_ms": 0,
+   "mode": "replay",
+   "model": "replay/sample",
+   "model_version": "NVIDIA Nemotron 3.5 Super VL — nvidia/Nemotron-3.5-Super-VL (120B total / 12B active, FP4)",
+   "note": "Recorded sample extraction — no API call was made.",
+   "notes": "",
+   "usage": null
+  }
+ },
+ "draft": {
+  "default": {
+   "cost_usd": 0.0,
+   "draft": {
+    "cmms_order": {
+     "action": "Replaced relay P/N 4-1120-A, re-test passed",
+     "asset_tag": "ST51-R2",
+     "cause": "Brake relay contact resistance",
+     "downtime_min": "23",
+     "fault_code": "AL-412",
+     "measurement": "19.4 V at CN-04 pins 3-4",
+     "part_lot": "26K14",
+     "part_number": "4-1120-A",
+     "safety_class_unchanged": true,
+     "symptom": "Arm does not hold at brake release"
+    },
+    "engineer_note": "",
+    "guard_notes": [],
+    "logbook_row": {
+     "action": "Relay 4-1120-A",
+     "asset": "ST51-R2",
+     "code": "AL-412",
+     "date": "17-12",
+     "min": "23",
+     "shift": "B"
+    },
+    "missing_fields": [],
+    "needs_engineer_approval": false
+   },
+   "gate": {
+    "lane": "A",
+    "min_field_confidence": 0.9,
+    "reasons": [
+     "routine entry · no safety-class change · lot scanned · confidence >= floor"
+    ],
+    "required_missing": []
+   },
+   "hosting_provider": "Nebius Token Factory",
+   "latency_ms": 0,
+   "mode": "replay",
+   "model": "replay/sample",
+   "note": "Recorded sample draft — no API call was made.",
+   "posted": false,
+   "usage": null
+  },
+  "low": {
+   "cost_usd": 0.0,
+   "draft": {
+    "cmms_order": {
+     "action": "Replaced relay P/N 4-1120-A, re-test passed",
+     "asset_tag": "ST51-R2",
+     "cause": "Brake relay contact resistance",
+     "downtime_min": "23",
+     "fault_code": "AL-412",
+     "measurement": "19.4 V at CN-04 pins 3-4",
+     "part_lot": "26K14",
+     "part_number": "4-1120-A",
+     "safety_class_unchanged": true,
+     "symptom": "Arm does not hold at brake release"
+    },
+    "engineer_note": "",
+    "guard_notes": [],
+    "logbook_row": {
+     "action": "Relay 4-1120-A",
+     "asset": "ST51-R2",
+     "code": "AL-412",
+     "date": "17-12",
+     "min": "23",
+     "shift": "B"
+    },
+    "missing_fields": [],
+    "needs_engineer_approval": true
+   },
+   "gate": {
+    "lane": "B",
+    "min_field_confidence": 0.58,
+    "reasons": [
+     "safety_flag_not_verified",
+     "handwriting_poor",
+     "missing_required_fields: part_lot",
+     "low_confidence_fields: action, cause, downtime, measurement, safety_flag"
+    ],
+    "required_missing": [
+     "part_lot"
+    ]
+   },
+   "hosting_provider": "Nebius Token Factory",
+   "latency_ms": 0,
+   "mode": "replay",
+   "model": "replay/sample",
+   "note": "Recorded sample draft — no API call was made.",
+   "posted": false,
+   "usage": null
+  },
+  "conflict": {
+   "cost_usd": 0.0,
+   "draft": {
+    "cmms_order": {
+     "action": "Replaced relay P/N 4-1120-A, re-test passed",
+     "asset_tag": "ST51-R2",
+     "cause": "Brake relay contact resistance",
+     "downtime_min": "23",
+     "fault_code": "AL-412",
+     "measurement": "19.4 V at CN-04 pins 3-4",
+     "part_lot": "26K14",
+     "part_number": "4-1120-A",
+     "safety_class_unchanged": true,
+     "symptom": "Arm does not hold at brake release"
+    },
+    "engineer_note": "instruction_conflict: 38 Nm vs WI-51-07 Step 6 spec 42 Nm (was allowed only by DE-118, expired 2026-11-21)",
+    "guard_notes": [],
+    "logbook_row": {
+     "action": "Relay 4-1120-A",
+     "asset": "ST51-R2",
+     "code": "AL-412",
+     "date": "17-12",
+     "min": "23",
+     "shift": "B"
+    },
+    "missing_fields": [],
+    "needs_engineer_approval": true
+   },
+   "gate": {
+    "lane": "C",
+    "min_field_confidence": 0.85,
+    "reasons": [
+     "instruction_conflict: 38 Nm vs WI-51-07 Step 6 spec 42 Nm (was allowed only by DE-118, expired 2026-11-21)",
+     "deviation candidate: engineer review before any log write"
+    ],
+    "required_missing": [
+     "part_lot"
+    ]
+   },
+   "hosting_provider": "Nebius Token Factory",
+   "latency_ms": 0,
+   "mode": "replay",
+   "model": "replay/sample",
+   "note": "Recorded sample draft — no API call was made.",
+   "posted": false,
+   "usage": null
+  }
+ },
+ "approve": {
+  "default:tech": {
+   "status": 200,
+   "body": {
+    "mode": "replay",
+    "posted": true,
+    "record": {
+     "approved_by": "technician",
+     "cmms_order": {
+      "action": "Replaced relay P/N 4-1120-A, re-test passed",
+      "asset_tag": "ST51-R2",
+      "cause": "Brake relay contact resistance",
+      "downtime_min": "23",
+      "fault_code": "AL-412",
+      "measurement": "19.4 V at CN-04 pins 3-4",
+      "part_lot": "26K14",
+      "part_number": "4-1120-A",
+      "safety_class_unchanged": true,
+      "symptom": "Arm does not hold at brake release"
+     },
+     "engineer_note": "",
+     "id": "WO-88214",
+     "lane": "A",
+     "logbook_row": {
+      "action": "Relay 4-1120-A",
+      "asset": "ST51-R2",
+      "code": "AL-412",
+      "date": "17-12",
+      "min": "23",
+      "shift": "B"
+     },
+     "recorded_at": "2026-12-31T01:54:10Z",
+     "session_id": "SV-DEMO1",
+     "source": {
+      "mode": "replay",
+      "models": [
+       "nvidia/Nemotron-3.5-Lightning",
+       "nvidia/Nemotron-3.5-Super-VL"
+      ]
+     }
+    }
+   }
+  },
+  "default:engineer": {
+   "status": 200,
+   "body": {
+    "mode": "replay",
+    "posted": true,
+    "record": {
+     "approved_by": "technician",
+     "cmms_order": {
+      "action": "Replaced relay P/N 4-1120-A, re-test passed",
+      "asset_tag": "ST51-R2",
+      "cause": "Brake relay contact resistance",
+      "downtime_min": "23",
+      "fault_code": "AL-412",
+      "measurement": "19.4 V at CN-04 pins 3-4",
+      "part_lot": "26K14",
+      "part_number": "4-1120-A",
+      "safety_class_unchanged": true,
+      "symptom": "Arm does not hold at brake release"
+     },
+     "engineer_note": "",
+     "id": "WO-88215",
+     "lane": "A",
+     "logbook_row": {
+      "action": "Relay 4-1120-A",
+      "asset": "ST51-R2",
+      "code": "AL-412",
+      "date": "17-12",
+      "min": "23",
+      "shift": "B"
+     },
+     "recorded_at": "2026-12-31T01:54:10Z",
+     "session_id": "SV-DEMO1",
+     "source": {
+      "mode": "replay",
+      "models": [
+       "nvidia/Nemotron-3.5-Lightning",
+       "nvidia/Nemotron-3.5-Super-VL"
+      ]
+     }
+    }
+   }
+  },
+  "low:tech": {
+   "status": 409,
+   "body": {
+    "detail": {
+     "gate": {
+      "lane": "B",
+      "min_field_confidence": 0.58,
+      "reasons": [
+       "safety_flag_not_verified",
+       "handwriting_poor",
+       "missing_required_fields: part_lot",
+       "low_confidence_fields: action, cause, downtime, measurement, safety_flag"
+      ],
+      "required_missing": [
+       "part_lot"
+      ]
+     }
+    },
+    "error": "engineer_approval_required",
+    "message": "Lane B requires the maintenance engineer's approval. Nothing was posted."
+   }
+  },
+  "low:engineer": {
+   "status": 200,
+   "body": {
+    "mode": "replay",
+    "posted": true,
+    "record": {
+     "approved_by": "engineer",
+     "cmms_order": {
+      "action": "Replaced relay P/N 4-1120-A, re-test passed",
+      "asset_tag": "ST51-R2",
+      "cause": "Brake relay contact resistance",
+      "downtime_min": "23",
+      "fault_code": "AL-412",
+      "measurement": "19.4 V at CN-04 pins 3-4",
+      "part_lot": "26K14",
+      "part_number": "4-1120-A",
+      "safety_class_unchanged": true,
+      "symptom": "Arm does not hold at brake release"
+     },
+     "engineer_note": "",
+     "id": "WO-88216",
+     "lane": "B",
+     "logbook_row": {
+      "action": "Relay 4-1120-A",
+      "asset": "ST51-R2",
+      "code": "AL-412",
+      "date": "17-12",
+      "min": "23",
+      "shift": "B"
+     },
+     "recorded_at": "2026-12-31T01:54:10Z",
+     "session_id": "SV-DEMO1",
+     "source": {
+      "mode": "replay",
+      "models": [
+       "nvidia/Nemotron-3.5-Lightning",
+       "nvidia/Nemotron-3.5-Super-VL"
+      ]
+     }
+    }
+   }
+  },
+  "conflict:tech": {
+   "status": 409,
+   "body": {
+    "detail": {
+     "gate": {
+      "lane": "C",
+      "min_field_confidence": 0.85,
+      "reasons": [
+       "instruction_conflict: 38 Nm vs WI-51-07 Step 6 spec 42 Nm (was allowed only by DE-118, expired 2026-11-21)",
+       "deviation candidate: engineer review before any log write"
+      ],
+      "required_missing": [
+       "part_lot"
+      ]
+     }
+    },
+    "error": "deviation_review_required",
+    "message": "Lane C is a deviation candidate: an engineer must review it. Nothing was posted."
+   }
+  },
+  "conflict:engineer": {
+   "status": 409,
+   "body": {
+    "detail": {
+     "gate": {
+      "lane": "C",
+      "min_field_confidence": 0.85,
+      "reasons": [
+       "instruction_conflict: 38 Nm vs WI-51-07 Step 6 spec 42 Nm (was allowed only by DE-118, expired 2026-11-21)",
+       "deviation candidate: engineer review before any log write"
+      ],
+      "required_missing": [
+       "part_lot"
+      ]
+     }
+    },
+    "error": "deviation_review_required",
+    "message": "Lane C is a deviation candidate: an engineer must review it. Nothing was posted."
+   }
+  }
+ },
+ "logs": {
+  "rows": [
+   {
+    "approved_by": "technician",
+    "cmms_order": {
+     "action": "Replaced relay P/N 4-1120-A, re-test passed",
+     "asset_tag": "ST51-R2",
+     "cause": "Brake relay contact resistance",
+     "downtime_min": "23",
+     "fault_code": "AL-412",
+     "measurement": "19.4 V at CN-04 pins 3-4",
+     "part_lot": "26K14",
+     "part_number": "4-1120-A",
+     "safety_class_unchanged": true,
+     "symptom": "Arm does not hold at brake release"
+    },
+    "engineer_note": "",
+    "id": "WO-88214",
+    "lane": "A",
+    "logbook_row": {
+     "action": "Relay 4-1120-A",
+     "asset": "ST51-R2",
+     "code": "AL-412",
+     "date": "17-12",
+     "min": "23",
+     "shift": "B"
+    },
+    "recorded_at": "2026-12-31T01:54:10Z",
+    "session_id": "SV-DEMO1",
+    "source": {
+     "mode": "replay",
+     "models": [
+      "nvidia/Nemotron-3.5-Lightning",
+      "nvidia/Nemotron-3.5-Super-VL"
+     ]
+    }
+   },
+   {
+    "approved_by": "technician",
+    "cmms_order": {
+     "action": "Replaced relay P/N 4-1120-A, re-test passed",
+     "asset_tag": "ST51-R2",
+     "cause": "Brake relay contact resistance",
+     "downtime_min": "23",
+     "fault_code": "AL-412",
+     "measurement": "19.4 V at CN-04 pins 3-4",
+     "part_lot": "26K14",
+     "part_number": "4-1120-A",
+     "safety_class_unchanged": true,
+     "symptom": "Arm does not hold at brake release"
+    },
+    "engineer_note": "",
+    "id": "WO-88215",
+    "lane": "A",
+    "logbook_row": {
+     "action": "Relay 4-1120-A",
+     "asset": "ST51-R2",
+     "code": "AL-412",
+     "date": "17-12",
+     "min": "23",
+     "shift": "B"
+    },
+    "recorded_at": "2026-12-31T01:54:10Z",
+    "session_id": "SV-DEMO1",
+    "source": {
+     "mode": "replay",
+     "models": [
+      "nvidia/Nemotron-3.5-Lightning",
+      "nvidia/Nemotron-3.5-Super-VL"
+     ]
+    }
+   },
+   {
+    "approved_by": "engineer",
+    "cmms_order": {
+     "action": "Replaced relay P/N 4-1120-A, re-test passed",
+     "asset_tag": "ST51-R2",
+     "cause": "Brake relay contact resistance",
+     "downtime_min": "23",
+     "fault_code": "AL-412",
+     "measurement": "19.4 V at CN-04 pins 3-4",
+     "part_lot": "26K14",
+     "part_number": "4-1120-A",
+     "safety_class_unchanged": true,
+     "symptom": "Arm does not hold at brake release"
+    },
+    "engineer_note": "",
+    "id": "WO-88216",
+    "lane": "B",
+    "logbook_row": {
+     "action": "Relay 4-1120-A",
+     "asset": "ST51-R2",
+     "code": "AL-412",
+     "date": "17-12",
+     "min": "23",
+     "shift": "B"
+    },
+    "recorded_at": "2026-12-31T01:54:10Z",
+    "session_id": "SV-DEMO1",
+    "source": {
+     "mode": "replay",
+     "models": [
+      "nvidia/Nemotron-3.5-Lightning",
+      "nvidia/Nemotron-3.5-Super-VL"
+     ]
+    }
+   }
+  ]
+ }
+}

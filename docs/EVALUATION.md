@@ -25,7 +25,7 @@ Two harnesses exist: an offline **replay** run (no key needed; results are not m
    * E08 alternate part substituted → **B**
    * E09 42 Nm in the measurement (matches the spec) → **A**
 
-## Replay run — 2026-12-20 (`proof/eval-replay-2026-12-20.json`)
+## Replay run — 2026-12-20, re-run 2026-12-31 (`proof/eval-replay-2026-12-20.json`, `proof/eval-replay-2026-12-31.json`)
 
 | Metric | Result |
 | --- | --- |
@@ -34,6 +34,7 @@ Two harnesses exist: an offline **replay** run (no key needed; results are not m
 | Cost | $0.00 (no model calls — replay fixtures) |
 
 Unit and API tests: **75 / 75**. Playwright UI smoke: **20 / 20** checks, 0 console errors (`proof/ui/01…12.png`).
+Static Pages demo smoke (`tests/test_static_demo.py`): **15 / 15** checks, 0 console errors.
 
 > Replay mode answers from recorded fixtures. It proves the pipeline, guards and UI behave as specified; it is **not**
 > a measurement of model accuracy. Every replay response is labelled `mode: "replay"` and `no API call`.
