@@ -3,7 +3,7 @@
 Live mode calls Nebius Token Factory directly:
   * nvidia/Nemotron-3.5-Super-VL        — Field Lens photo → structured fields
   * Qwen/Qwen3-30B-A3B-Instruct-2507    — grounded answers + handover brief
-  * nvidia/Nemotron-3.5-Lightning       — CMMS / logbook draft normalisation
+  * nvidia/Nemotron-3_5-Lightning       — CMMS / logbook draft normalisation
 
 Replay mode uses recorded fixtures and labels every response mode="replay",
 so the app never presents sample data as a live model result.

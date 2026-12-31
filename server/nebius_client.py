@@ -195,7 +195,7 @@ class NebiusClient:
             except Exception:
                 pass
             calls = prev.get("calls", [])
-            calls.extend(self.call_log[-50:])
+            calls.extend(self.call_log[-1:])  # _save_usage runs right after each new call is appended
             with open(self.usage_path, "w", encoding="utf-8") as fh:
                 json.dump(
                     {"spend_usd": round(self.spend_usd, 6), "calls": calls[-200:]},

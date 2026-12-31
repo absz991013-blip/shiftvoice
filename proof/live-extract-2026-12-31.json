@@ -1,0 +1,106 @@
+{
+ "extraction_id": "EX-ADCA8A9D",
+ "mode": "live",
+ "document_type": "handwritten_log",
+ "handwriting_quality": "clear",
+ "notes": "personal identifier redacted",
+ "fields": {
+  "station": {
+   "value": "51",
+   "confidence": 0.95,
+   "evidence": "Station 51"
+  },
+  "shift": {
+   "value": "B",
+   "confidence": 0.95,
+   "evidence": "Shift B"
+  },
+  "date": {
+   "value": "2026-12-17",
+   "confidence": 0.95,
+   "evidence": "Date: 17-12-2026"
+  },
+  "asset_tag": {
+   "value": "ST51-R2",
+   "confidence": 0.9,
+   "evidence": "Asst ST51-R2"
+  },
+  "fault_code": {
+   "value": "AL-412",
+   "confidence": 0.95,
+   "evidence": "Alarm: AL-412"
+  },
+  "symptom": {
+   "value": "arm does not hold at brake release",
+   "confidence": 0.95,
+   "evidence": "Symptom: arm does not hold at brake release"
+  },
+  "measurement": {
+   "value": "19.4 V at CN-04 pins 3-4",
+   "confidence": 0.95,
+   "evidence": "Measured at CN-04 pins 3-4 19.4 V"
+  },
+  "cause": {
+   "value": "brake relay contact resistance",
+   "confidence": 0.95,
+   "evidence": "Cause: brake relay contact resistance"
+  },
+  "action": {
+   "value": "replaced relay P/N 4-1120-A - re-test passed",
+   "confidence": 0.95,
+   "evidence": "Action: replaced relay P/N 4-1120-A - re-test passed"
+  },
+  "part_number": {
+   "value": "4-1120-A",
+   "confidence": 0.9,
+   "evidence": "P/N 4-1120-A"
+  },
+  "part_lot": {
+   "value": "26K14",
+   "confidence": 0.9,
+   "evidence": "Lot 26K14"
+  },
+  "downtime": {
+   "value": "23 min",
+   "confidence": 0.95,
+   "evidence": "Downtime: 23 min"
+  },
+  "safety_flag": {
+   "value": "no",
+   "confidence": 0.95,
+   "evidence": "Safety hold: none"
+  }
+ },
+ "gate": {
+  "lane": "A",
+  "reasons": [
+   "routine entry · no safety-class change · lot scanned · confidence >= floor"
+  ],
+  "min_field_confidence": 0.9,
+  "required_missing": []
+ },
+ "model": "nvidia/Nemotron-3.5-Super-VL",
+ "model_version": "NVIDIA Nemotron 3.5 Super VL — nvidia/Nemotron-3.5-Super-VL (120B total / 12B active, FP4)",
+ "hosting_provider": "Nebius Token Factory",
+ "usage": {
+  "completion_tokens": 2563,
+  "prompt_tokens": 1564,
+  "total_tokens": 4127,
+  "completion_tokens_details": {
+   "accepted_prediction_tokens": null,
+   "audio_tokens": null,
+   "reasoning_tokens": 1871,
+   "rejected_prediction_tokens": null
+  },
+  "prompt_tokens_details": {
+   "audio_tokens": null,
+   "cached_tokens": 0,
+   "created_cache_tokens": 0,
+   "multimodal_tokens": {
+    "image": 1104
+   }
+  }
+ },
+ "cost_usd": 0.0027759,
+ "latency_ms": 6718
+}

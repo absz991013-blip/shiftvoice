@@ -21,7 +21,7 @@ in the server process and never in the browser.
 | --- | --- | --- | --- | --- |
 | **Vision reader — Field Lens** | **`nvidia/Nemotron-3.5-Super-VL`** | **NVIDIA Nemotron 3.5 Super VL**, 121B total / 12B active, FP4, 1,024K context, text+image+video input | **Nebius Token Factory** | Photo of a handwritten repair log / HMI alarm / nameplate → 13 fixed fields, each with a confidence score and the verbatim characters it read |
 | Grounded answers + handover brief | `Qwen/Qwen3-30B-A3B-Instruct-2507` | Qwen3-30B-A3B-Instruct-2507, 30.5B total / 3B active, 262K context | Nebius Token Factory | Answers a technician's question from the station's 10 documents only, with citations; phrases the rule-ranked handover top-4 |
-| Log draft normalisation | `nvidia/Nemotron-3.5-Lightning` | Nemotron 3.5 Lightning, 30B, 1,024K context | Nebius Token Factory | Turns a verified extraction into a CMMS order + logbook row draft (never posts it) |
+| Log draft normalisation | `nvidia/Nemotron-3_5-Lightning` | Nemotron 3.5 Lightning, 30B, 1,024K context | Nebius Token Factory | Turns a verified extraction into a CMMS order + logbook row draft (never posts it) |
 
 **NVIDIA bonus track (Best Use of NVIDIA):** `nvidia/Nemotron-3.5-Super-VL` is the load-bearing reader of Field Lens —
 the product's headline feature exists only because of it. The model version, model ID and hosting provider are shown on
@@ -39,7 +39,7 @@ screen in the app ("Model & usage" panel) and stated in the demo video.
 | **Floor · Ask** | Answers a technician's question from the station's own documents only, cites the exact document revision, and **abstains** when the sources do not hold the answer (the question goes to the team leader). | `Qwen/Qwen3-30B-A3B-Instruct-2507` via Token Factory + deterministic retrieval & citation guard |
 | **Field Lens** (new in 2.0) | Photograph a handwritten repair log, HMI alarm screen, nameplate or part label → fixed fields with calibrated confidence + verbatim evidence → **lane gate**: A (one-press), B (engineer diff), C (deviation candidate). | `nvidia/Nemotron-3.5-Super-VL` via Token Factory + deterministic gate |
 | **Guided repair** | Walks the plant's own AL-412 troubleshooting graph as a state machine. Guards and safety gates are evaluated in code, not by a model. | deterministic (unchanged from 1.x) |
-| **Log write-back** | The extraction becomes the CMMS order + logbook row. Nothing posts itself; the lane decides who may approve. Every row carries the session id. | `nvidia/Nemotron-3.5-Lightning` via Token Factory + schema whitelist |
+| **Log write-back** | The extraction becomes the CMMS order + logbook row. Nothing posts itself; the lane decides who may approve. Every row carries the session id. | `nvidia/Nemotron-3_5-Lightning` via Token Factory + schema whitelist |
 | **Handover brief** (API) | Ranks open carry-over items by severity/repeats/age in code, then asks the model to phrase the top four for the incoming shift. The model cannot promote an item past the deterministic ranking. | `Qwen/Qwen3-30B-A3B-Instruct-2507` + rule-ranked guard |
 | **Governance** | "Rank the operators" is refused **before any model call**: the schema has no worker column. The server strips any field outside the schema from model output. | deterministic |
 
@@ -102,7 +102,7 @@ evaluation: [`docs/EVALUATION.md`](docs/EVALUATION.md).
 | --- | --- | --- | --- | --- |
 | Photo → fields (vision) | `nvidia/Nemotron-3.5-Super-VL` | NVIDIA | 1,024K | $0.30 · $0.06 · $0.90 |
 | Grounded answer + handover | `Qwen/Qwen3-30B-A3B-Instruct-2507` | Qwen | 262K | $0.10 · $0.10 · $0.30 |
-| Log draft normalisation | `nvidia/Nemotron-3.5-Lightning` | NVIDIA | 1,024K | $0.06 · $0.03 · $0.24 |
+| Log draft normalisation | `nvidia/Nemotron-3_5-Lightning` | NVIDIA | 1,024K | $0.06 · $0.03 · $0.24 |
 
 > Token Factory now also lists a regional endpoint (`https://api.tokenfactory.eu-south1.nebius.com/v1`). The client
 > reads `NEBIUS_BASE_URL`, so either endpoint works; the default stays the global one.
@@ -140,13 +140,15 @@ python tests/test_ui_smoke.py                       # 20 checks, 0 console error
 python tests/test_static_demo.py                    # 15 checks against the static Pages demo → 0 console errors
 ```
 
-### After the API key is issued
+### Live run (recorded 2026-12-31 — costs a few cents)
 
 ```bash
 export NEBIUS_API_KEY=... SHIFTVOICE_MODE=live
-python scripts/live_probe.py             # GET /v1/models + a tiny structured call on each of the 3 models
+python scripts/live_probe.py             # GET /v1/models + a tiny structured call on each of the 3 models → proof/live-probe-<date>.json
 python scripts/run_eval.py --mode live   # real accuracy + real cost/latency → proof/eval-live-<date>.json
 ```
+
+Recorded output: `proof/live-probe-2026-12-31.json`, `proof/eval-live-2026-12-31.json`, `proof/live-extract-2026-12-31.json`.
 
 ---
 
@@ -206,18 +208,33 @@ tests/        test_nebius_client · test_retrieval_guard · test_pipeline_mock �
 fixtures/     replay.json · sample_log_shift_b.jpg (synthetic)
 eval/         cases.json (18 grounded + 9 gate cases)
 scripts/      live_probe.py · run_eval.py · make_sample_photo.py · record_replay_transcript.py
-proof/        eval-replay-*.json · ui/01…12.png (20-check smoke screenshots)
+proof/        eval-replay-*.json · eval-live-2026-12-31.json · live-probe-2026-12-31.json · live-extract-2026-12-31.json · ui/01…12.png (20-check smoke screenshots)
 docs/         ARCHITECTURE.md · GUARDS.md · EVALUATION.md · demo/ (GitHub Pages static replay preview)
 ```
 
 ## Honest status (2026-12-31)
 
 * ✅ Everything above in **replay mode** is implemented and verified (75 tests + 18/18 + 9/9 + 20 UI checks).
-* ⏳ **Live calls to Nebius Token Factory are not yet executed in this repository** — the API key has not been issued
-  yet. Once the key exists, run `scripts/live_probe.py` and `scripts/run_eval.py --mode live` and record the real
-  numbers here.
-* ⏳ Live accuracy of `Nemotron 3.5 Super VL` on real handwritten logs is untested; the sample photo is synthetic
-  English handwriting. The gate is designed so that "I don't know" (lane B/C) is a first-class output.
+* ✅ **Live calls to Nebius Token Factory are executed** (2026-12-31 12:32–12:33 KST, direct to the global endpoint
+  `https://api.tokenfactory.nebius.com/v1`; every call used `response_format: json_schema`):
+  * `scripts/live_probe.py` → `proof/live-probe-2026-12-31.json` — `/v1/models` returned 19 models with all three
+    configured IDs present; a structured call succeeded on each model: Qwen3-30B 0.7 s · $0.000007, Nemotron 3.5
+    Super VL 5.5 s · $0.0017 (read the synthetic sample photo as `handwritten_log`), Nemotron 3.5 Lightning 2.6 s ·
+    $0.00015.
+  * `scripts/run_eval.py --mode live` → `proof/eval-live-2026-12-31.json` — **18/18 grounded · 9/9 gate**; 14 model
+    calls (the other cases abstain at the retrieval floor or refuse at the schema before any call); **$0.0014** for the
+    eval; 0.91–1.28 s per answer.
+  * Live Field Lens extraction of the synthetic sample log → `proof/live-extract-2026-12-31.json` — 13 fields with
+    evidence and confidence, lane **A**, min field confidence 0.90, 6.7 s, $0.0028 (2,563 completion tokens, 1,871 of
+    them reasoning tokens).
+  * Total live spend of the 2026-12-31 run: **$0.0115** (first calls + one retry after raising the vision token cap).
+* Notes from the live run: the catalog ID for the draft model is `nvidia/Nemotron-3_5-Lightning` (underscore, while
+  the display name uses a dot); the console sample code points at the regional `eu-south1` endpoint, which serves 4
+  models and none of the three used here — the global endpoint serves all 19; Super VL and Lightning are reasoning
+  models, so `max_tokens` must leave room for reasoning tokens (a 600-token cap returned `finish_reason: length` with
+  no content).
+* ⏳ Live accuracy of `Nemotron 3.5 Super VL` on real handwritten logs is untested; the only photo read so far is one
+  synthetic English log. The gate is designed so that "I don't know" (lane B/C) is a first-class output.
 * The performance figures from the 1.x concept (e.g. "cut line failures 30% → 6%") are the author's past experience on
   another line and are not measurements of this software.
 

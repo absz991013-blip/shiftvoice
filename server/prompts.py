@@ -3,7 +3,7 @@
 Keep every prompt short, explicit and schema-first: the model proposes, the
 server-side guards in guard.py dispose. Prompts are written for the actual
 Nebius-hosted models (nvidia/Nemotron-3.5-Super-VL, Qwen3-30B-A3B-Instruct-2507,
-nvidia/Nemotron-3.5-Lightning).
+nvidia/Nemotron-3_5-Lightning).
 """
 from __future__ import annotations
 

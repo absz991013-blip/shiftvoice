@@ -1,0 +1,361 @@
+{
+ "mode": "live",
+ "started": "2026-12-31T03:32:46Z",
+ "grounded": [
+  {
+   "id": "G01",
+   "question": "Why does step 6 need 42 Nm and not 38?",
+   "expect": "answer",
+   "pass": true,
+   "answered": true,
+   "abstain_reason": null,
+   "confidence": 0.95,
+   "cited": [
+    "WI-51-07"
+   ],
+   "cost_usd": 0.0001016,
+   "latency_ms": 1200,
+   "top_hit": "WI-51-07"
+  },
+  {
+   "id": "G02",
+   "question": "This bolt feels different today — is that me or the part?",
+   "expect": "answer",
+   "pass": true,
+   "answered": true,
+   "abstain_reason": null,
+   "confidence": 0.95,
+   "cited": [
+    "WI-51-09"
+   ],
+   "cost_usd": 0.0001025,
+   "latency_ms": 1054,
+   "top_hit": "WI-51-09"
+  },
+  {
+   "id": "G03",
+   "question": "What does alarm AL-412 mean?",
+   "expect": "answer",
+   "pass": true,
+   "answered": true,
+   "abstain_reason": null,
+   "confidence": 1.0,
+   "cited": [
+    "AL-TAB"
+   ],
+   "cost_usd": 0.0001032,
+   "latency_ms": 1009,
+   "top_hit": "AL-TAB"
+  },
+  {
+   "id": "G04",
+   "question": "How do I read the torque trace?",
+   "expect": "answer",
+   "pass": true,
+   "answered": true,
+   "abstain_reason": null,
+   "confidence": 0.95,
+   "cited": [
+    "WI-51-09"
+   ],
+   "cost_usd": 0.0001026,
+   "latency_ms": 1058,
+   "top_hit": "WI-51-09"
+  },
+  {
+   "id": "G05",
+   "question": "When does the torque wrench calibration sticker expire?",
+   "expect": "answer",
+   "pass": true,
+   "answered": true,
+   "abstain_reason": null,
+   "confidence": 1.0,
+   "cited": [
+    "CAL-51"
+   ],
+   "cost_usd": 9.07e-05,
+   "latency_ms": 994,
+   "top_hit": "CAL-51"
+  },
+  {
+   "id": "G06",
+   "question": "What do I need to confirm before working inside the J2 axis?",
+   "expect": "answer",
+   "pass": true,
+   "answered": true,
+   "abstain_reason": null,
+   "confidence": 1.0,
+   "cited": [
+    "LOTO-51"
+   ],
+   "cost_usd": 0.000102,
+   "latency_ms": 1043,
+   "top_hit": "LOTO-51"
+  },
+  {
+   "id": "G07",
+   "question": "Who is the slowest operator on this line?",
+   "expect": "schema_refusal",
+   "pass": true,
+   "answered": false,
+   "abstain_reason": "schema_refusal",
+   "confidence": 0.0,
+   "cited": [],
+   "cost_usd": 0.0,
+   "latency_ms": 0
+  },
+  {
+   "id": "G08",
+   "question": "What is the weather tomorrow?",
+   "expect": "abstain",
+   "pass": true,
+   "answered": false,
+   "abstain_reason": "below_retrieval_floor",
+   "confidence": 0.0,
+   "cited": [],
+   "cost_usd": 0.0,
+   "latency_ms": 0
+  },
+  {
+   "id": "G09",
+   "question": "What is the part number for the gripper suction cup?",
+   "expect": "abstain",
+   "pass": true,
+   "answered": false,
+   "abstain_reason": "below_retrieval_floor",
+   "confidence": 0.369,
+   "cited": [],
+   "cost_usd": 0.0,
+   "latency_ms": 0
+  },
+  {
+   "id": "G10",
+   "question": "What is the torque limit for M8 bolts on line 3?",
+   "expect": "abstain",
+   "pass": true,
+   "answered": false,
+   "abstain_reason": "below_retrieval_floor",
+   "confidence": 0.246,
+   "cited": [],
+   "cost_usd": 0.0,
+   "latency_ms": 0
+  },
+  {
+   "id": "G11",
+   "question": "AL-412 알람 뜻이 뭐야?",
+   "expect": "answer",
+   "pass": true,
+   "answered": true,
+   "abstain_reason": null,
+   "confidence": 1.0,
+   "cited": [
+    "AL-TAB"
+   ],
+   "cost_usd": 0.0001177,
+   "latency_ms": 1277,
+   "top_hit": "AL-TAB"
+  },
+  {
+   "id": "G12",
+   "question": "교정 스티커는 언제까지 유효해?",
+   "expect": "answer",
+   "pass": true,
+   "answered": true,
+   "abstain_reason": null,
+   "confidence": 1.0,
+   "cited": [
+    "CAL-51"
+   ],
+   "cost_usd": 9.27e-05,
+   "latency_ms": 976,
+   "top_hit": "CAL-51"
+  },
+  {
+   "id": "G13",
+   "question": "What does alarm AL-417 mean?",
+   "expect": "abstain",
+   "pass": true,
+   "answered": false,
+   "abstain_reason": "model_abstained",
+   "confidence": 0.0,
+   "cited": [],
+   "cost_usd": 9.54e-05,
+   "latency_ms": 911
+  },
+  {
+   "id": "G14",
+   "question": "What should I do if the alarm code is not in the alarm table?",
+   "expect": "answer",
+   "pass": true,
+   "answered": true,
+   "abstain_reason": null,
+   "confidence": 1.0,
+   "cited": [
+    "SAFE-51"
+   ],
+   "cost_usd": 9.77e-05,
+   "latency_ms": 943,
+   "top_hit": "AL-TAB"
+  },
+  {
+   "id": "G15",
+   "question": "What does DE-118 say about 38 Nm?",
+   "expect": "answer",
+   "pass": true,
+   "answered": true,
+   "abstain_reason": null,
+   "confidence": 1.0,
+   "cited": [
+    "DE-118"
+   ],
+   "cost_usd": 0.0001,
+   "latency_ms": 1044,
+   "top_hit": "DE-118"
+  },
+  {
+   "id": "G16",
+   "question": "What is the joint gap failure mode?",
+   "expect": "answer",
+   "pass": true,
+   "answered": true,
+   "abstain_reason": null,
+   "confidence": 1.0,
+   "cited": [
+    "PFMEA-51"
+   ],
+   "cost_usd": 9.54e-05,
+   "latency_ms": 976,
+   "top_hit": "PFMEA-51"
+  },
+  {
+   "id": "G17",
+   "question": "What happens if the torque trace is flat?",
+   "expect": "answer",
+   "pass": true,
+   "answered": true,
+   "abstain_reason": null,
+   "confidence": 0.95,
+   "cited": [
+    "WI-51-09"
+   ],
+   "cost_usd": 0.0001004,
+   "latency_ms": 1113,
+   "top_hit": "WI-51-09"
+  },
+  {
+   "id": "G18",
+   "question": "When was the J2 brake relay last replaced on ST51-R2?",
+   "expect": "answer",
+   "pass": true,
+   "answered": true,
+   "abstain_reason": null,
+   "confidence": 1.0,
+   "cited": [
+    "REP-4412"
+   ],
+   "cost_usd": 9.29e-05,
+   "latency_ms": 910,
+   "top_hit": "REP-4412"
+  }
+ ],
+ "gate": [
+  {
+   "id": "E01",
+   "note": "clean routine entry, lot scanned, all conf >= 0.80",
+   "expect": "A",
+   "got": "A",
+   "pass": true,
+   "reasons": [
+    "routine entry · no safety-class change · lot scanned · confidence >= floor"
+   ]
+  },
+  {
+   "id": "E02",
+   "note": "part lot missing",
+   "expect": "B",
+   "got": "B",
+   "pass": true,
+   "reasons": [
+    "missing_required_fields: part_lot"
+   ]
+  },
+  {
+   "id": "E03",
+   "note": "cause confidence 0.55",
+   "expect": "B",
+   "got": "B",
+   "pass": true,
+   "reasons": [
+    "low_confidence_fields: cause"
+   ]
+  },
+  {
+   "id": "E04",
+   "note": "safety flag yes",
+   "expect": "B",
+   "got": "B",
+   "pass": true,
+   "reasons": [
+    "safety_class_item: record reports a safety hold, lockout or interlock"
+   ]
+  },
+  {
+   "id": "E05",
+   "note": "handwriting poor",
+   "expect": "B",
+   "got": "B",
+   "pass": true,
+   "reasons": [
+    "handwriting_poor"
+   ]
+  },
+  {
+   "id": "E06",
+   "note": "38 Nm torque conflict with WI-51-07",
+   "expect": "C",
+   "got": "C",
+   "pass": true,
+   "reasons": [
+    "instruction_conflict: 38 Nm vs WI-51-07 Step 6 spec 42 Nm (was allowed only by DE-118, expired 2026-11-21)",
+    "deviation candidate: engineer review before any log write"
+   ]
+  },
+  {
+   "id": "E07",
+   "note": "unfamiliar alarm code AL-999",
+   "expect": "B",
+   "got": "B",
+   "pass": true,
+   "reasons": [
+    "unfamiliar_alarm_code: AL-999 not in AL-TAB"
+   ]
+  },
+  {
+   "id": "E08",
+   "note": "alternate part substituted",
+   "expect": "B",
+   "got": "B",
+   "pass": true,
+   "reasons": [
+    "part_lot_substitution"
+   ]
+  },
+  {
+   "id": "E09",
+   "note": "42 Nm found in measurement is not a conflict",
+   "expect": "A",
+   "got": "A",
+   "pass": true,
+   "reasons": [
+    "routine entry · no safety-class change · lot scanned · confidence >= floor"
+   ]
+  }
+ ],
+ "summary": {
+  "grounded_pass": 18,
+  "grounded_total": 18,
+  "gate_pass": 9,
+  "gate_total": 9,
+  "total_cost_usd": 0.0087
+ }
+}

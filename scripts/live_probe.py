@@ -6,7 +6,7 @@ Checks, in order:
   1. GET /models — configured model IDs are present in the catalog
   2. text model   — tiny structured JSON call (Qwen3-30B-A3B-Instruct-2507)
   3. vision model — the bundled synthetic log photo (nvidia/Nemotron-3.5-Super-VL)
-  4. draft model  — tiny structured JSON call (nvidia/Nemotron-3.5-Lightning)
+  4. draft model  — tiny structured JSON call (nvidia/Nemotron-3_5-Lightning)
 
 The API key is never printed or written. Results land in proof/live-probe-<date>.json.
 """
@@ -97,7 +97,7 @@ def main() -> int:
             schema_name="probe_vision",
             image_bytes=img,
             mime="image/jpeg",
-            max_tokens=600,
+            max_tokens=s.max_output_tokens,
         )
         report["checks"].append({
             "name": "vision_structured",
@@ -118,7 +118,7 @@ def main() -> int:
         ],
         TINY_SCHEMA,
         schema_name="probe_draft",
-        max_tokens=300,
+        max_tokens=s.max_output_tokens,
         kind="probe_draft",
     )
     report["checks"].append({

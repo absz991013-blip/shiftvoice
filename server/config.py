@@ -8,7 +8,7 @@ environment variables so no key is ever stored in source or in the browser.
   SHIFTVOICE_MODE       live | replay   (default: live when a key is present, else replay)
   NEBIUS_VISION_MODEL   default nvidia/Nemotron-3.5-Super-VL
   NEBIUS_TEXT_MODEL     default Qwen/Qwen3-30B-A3B-Instruct-2507
-  NEBIUS_DRAFT_MODEL    default nvidia/Nemotron-3.5-Lightning
+  NEBIUS_DRAFT_MODEL    default nvidia/Nemotron-3_5-Lightning
   NEBIUS_REASONING_EFFORT  optional extra_body reasoning_effort (e.g. low)
   SHIFTVOICE_BUDGET_CAP_USD  hard spend cap in USD (default 3.00)
   SHIFTVOICE_STATE_DIR   where usage.json / approved_logs.json live (default prototype/.state)
@@ -48,7 +48,7 @@ MODEL_REGISTRY = {
         "hosting_provider": "Nebius Token Factory",
         "region": "eu-north1",
     },
-    "nvidia/Nemotron-3.5-Lightning": {
+    "nvidia/Nemotron-3_5-Lightning": {
         "role": "log draft normalisation",
         "name": "Nemotron 3.5 Lightning",
         "vendor": "NVIDIA",
@@ -81,7 +81,7 @@ class Settings:
 
         self.vision_model = os.environ.get("NEBIUS_VISION_MODEL", "nvidia/Nemotron-3.5-Super-VL")
         self.text_model = os.environ.get("NEBIUS_TEXT_MODEL", "Qwen/Qwen3-30B-A3B-Instruct-2507")
-        self.draft_model = os.environ.get("NEBIUS_DRAFT_MODEL", "nvidia/Nemotron-3.5-Lightning")
+        self.draft_model = os.environ.get("NEBIUS_DRAFT_MODEL", "nvidia/Nemotron-3_5-Lightning")
         self.reasoning_effort = os.environ.get("NEBIUS_REASONING_EFFORT", "").strip() or None
 
         self.temperature = float(os.environ.get("NEBIUS_TEMPERATURE", "0.2"))

@@ -77,7 +77,7 @@ The server-side whitelist enforces the same rules again.
 
 ```
 extraction → [re-check normalize + lane]
-           → [Token Factory] nvidia/Nemotron-3.5-Lightning, temperature 0
+           → [Token Factory] nvidia/Nemotron-3_5-Lightning, temperature 0
                  schema = LOG_DRAFT_SCHEMA: cmms_order (10 keys) + logbook_row (6 columns)
                                          + missing_fields + needs_engineer_approval + engineer_note
            → [code] validate_log_draft: whitelist keys; add missing required fields;

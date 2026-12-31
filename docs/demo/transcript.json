@@ -1133,7 +1133,7 @@
    "draft": {
     "context_k": 1024,
     "hosting_provider": "Nebius Token Factory",
-    "id": "nvidia/Nemotron-3.5-Lightning",
+    "id": "nvidia/Nemotron-3_5-Lightning",
     "modalities": [
      "text"
     ],
@@ -1702,7 +1702,7 @@
      "source": {
       "mode": "replay",
       "models": [
-       "nvidia/Nemotron-3.5-Lightning",
+       "nvidia/Nemotron-3_5-Lightning",
        "nvidia/Nemotron-3.5-Super-VL"
       ]
      }
@@ -1744,7 +1744,7 @@
      "source": {
       "mode": "replay",
       "models": [
-       "nvidia/Nemotron-3.5-Lightning",
+       "nvidia/Nemotron-3_5-Lightning",
        "nvidia/Nemotron-3.5-Super-VL"
       ]
      }
@@ -1808,7 +1808,7 @@
      "source": {
       "mode": "replay",
       "models": [
-       "nvidia/Nemotron-3.5-Lightning",
+       "nvidia/Nemotron-3_5-Lightning",
        "nvidia/Nemotron-3.5-Super-VL"
       ]
      }
@@ -1888,7 +1888,7 @@
     "source": {
      "mode": "replay",
      "models": [
-      "nvidia/Nemotron-3.5-Lightning",
+      "nvidia/Nemotron-3_5-Lightning",
       "nvidia/Nemotron-3.5-Super-VL"
      ]
     }
@@ -1923,7 +1923,7 @@
     "source": {
      "mode": "replay",
      "models": [
-      "nvidia/Nemotron-3.5-Lightning",
+      "nvidia/Nemotron-3_5-Lightning",
       "nvidia/Nemotron-3.5-Super-VL"
      ]
     }
@@ -1958,7 +1958,7 @@
     "source": {
      "mode": "replay",
      "models": [
-      "nvidia/Nemotron-3.5-Lightning",
+      "nvidia/Nemotron-3_5-Lightning",
       "nvidia/Nemotron-3.5-Super-VL"
      ]
     }

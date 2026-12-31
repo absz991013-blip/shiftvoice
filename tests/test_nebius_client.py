@@ -116,7 +116,7 @@ class TestClientRequests(unittest.TestCase):
             ]
         )
         c = NebiusClient("k", opener=rec, sleep=lambda s: None)
-        out = c.structured("nvidia/Nemotron-3.5-Lightning", [{"role": "user", "content": "x"}], {"type": "object"})
+        out = c.structured("nvidia/Nemotron-3_5-Lightning", [{"role": "user", "content": "x"}], {"type": "object"})
         self.assertEqual(len(rec.calls), 2)
         second = json.loads(rec.calls[1]["body"].decode("utf-8"))
         self.assertEqual(second["response_format"], {"type": "json_object"})
