@@ -1,0 +1,56 @@
+{
+  "abstain_reason": "schema_refusal",
+  "answer": "I hold no per-worker record, so I cannot answer that — not as a policy, as a schema. Analytics are keyed on station, shift and document version. There is no operator column to rank.",
+  "answered": false,
+  "citations": [],
+  "confidence": 0.0,
+  "cost_usd": 0.0,
+  "guard_notes": [
+    "schema refusal: no worker dimension exists (no model call was made)"
+  ],
+  "hosting_provider": "Nebius Token Factory",
+  "latency_ms": 0,
+  "missing_document": "",
+  "mode": "live",
+  "model": null,
+  "needs_team_leader": false,
+  "question": "Show me who is slowest on this station",
+  "retrieval": {
+    "confidence": 0.369,
+    "hits": [
+      {
+        "id": "WI-51-09",
+        "n": 1,
+        "rev": "Rev B",
+        "score": 2.4,
+        "section": "Step 3",
+        "title": "Torque trace evaluation — station 51"
+      },
+      {
+        "id": "LOTO-51",
+        "n": 2,
+        "rev": "Rev 1.2",
+        "score": 1.6,
+        "section": "Section 2",
+        "title": "Lockout/tagout — J2 axis, station 51"
+      },
+      {
+        "id": "WI-51-07",
+        "n": 3,
+        "rev": "Rev C",
+        "score": 0.8,
+        "section": "Step 6",
+        "title": "Bolt runner torque — station 51"
+      },
+      {
+        "id": "PFMEA-51",
+        "n": 4,
+        "rev": "Rev 4",
+        "score": 0.8,
+        "section": "Row 12",
+        "title": "Joint gap failure mode"
+      }
+    ]
+  },
+  "usage": null
+}

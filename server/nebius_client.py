@@ -19,12 +19,15 @@ from __future__ import annotations
 
 import base64
 import json
+import logging
 import time
 import urllib.error
 import urllib.request
 from typing import Any, Callable, Optional
 
 from .config import DEFAULT_BASE_URL, MODEL_REGISTRY
+
+log = logging.getLogger("shiftvoice.nebius")
 
 RETRYABLE_STATUS = {429, 500, 502, 503, 504}
 
@@ -315,6 +318,10 @@ class NebiusClient:
         started = time.time()
         data = self._request("POST", "/chat/completions", payload)
         latency_ms = int((time.time() - started) * 1000)
+        # One Info line per runtime call so the server log itself shows the direct
+        # Token Factory endpoint and model (no router in between). The API key is
+        # never logged.
+        log.info("POST %s/chat/completions model=%s -> 200 (%d ms)", self.base_url, model, latency_ms)
         choices = data.get("choices") or []
         if not choices:
             raise NebiusError("Token Factory returned no choices", status=200, body=json.dumps(data)[:1000], code="empty_choices")

@@ -1,0 +1,61 @@
+{
+  "cost_usd": 0.00085788,
+  "draft": {
+    "cmms_order": {
+      "action": "coil measured, in spec",
+      "asset_tag": "ST51-R2",
+      "cause": "brake coil",
+      "downtime_min": "18",
+      "fault_code": "AL-412",
+      "measurement": "24 V at CN-04 pins 3-4",
+      "part_lot": "",
+      "part_number": "",
+      "safety_class_unchanged": true,
+      "symptom": "arm sags at brake release"
+    },
+    "engineer_note": "",
+    "guard_notes": [],
+    "logbook_row": {
+      "action": "coil measured, in spec",
+      "asset": "ST51-R2",
+      "code": "AL-412",
+      "date": "2026-12-18",
+      "min": "18",
+      "shift": "B"
+    },
+    "missing_fields": [
+      "part_number",
+      "part_lot"
+    ],
+    "needs_engineer_approval": true
+  },
+  "gate": {
+    "lane": "B",
+    "min_field_confidence": 1.0,
+    "reasons": [
+      "missing_required_fields: part_lot"
+    ],
+    "required_missing": [
+      "part_lot"
+    ]
+  },
+  "hosting_provider": "Nebius Token Factory",
+  "latency_ms": 19280,
+  "mode": "live",
+  "model": "nvidia/Nemotron-3_5-Lightning",
+  "posted": false,
+  "usage": {
+    "completion_tokens": 3478,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 3269,
+      "rejected_prediction_tokens": null
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 386,
+    "prompt_tokens": 386,
+    "prompt_tokens_details": null,
+    "total_tokens": 3864
+  }
+}

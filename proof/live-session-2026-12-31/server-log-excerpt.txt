@@ -1,0 +1,12 @@
+# ShiftVoice 2.0 — live session 2026-12-31 (KST)
+# three live takes on the same day: full flow, lane B re-take, lane C re-take
+# excerpt from server logs (python -m server.app, SHIFTVOICE_MODE=live) — key never logged
+
+2026-12-31 14:12:40,388 INFO shiftvoice.nebius: POST https://api.tokenfactory.nebius.com/v1/chat/completions model=nvidia/Nemotron-3.5-Super-VL -> 200 (9889 ms)
+2026-12-31 14:13:05,110 INFO shiftvoice.nebius: POST https://api.tokenfactory.nebius.com/v1/chat/completions model=nvidia/Nemotron-3.5-Super-VL -> 200 (11475 ms)
+2026-12-31 14:13:37,665 INFO shiftvoice.nebius: POST https://api.tokenfactory.nebius.com/v1/chat/completions model=nvidia/Nemotron-3_5-Lightning -> 200 (22852 ms)
+2026-12-31 14:13:58,127 INFO shiftvoice.nebius: POST https://api.tokenfactory.nebius.com/v1/chat/completions model=nvidia/Nemotron-3.5-Super-VL -> 200 (7118 ms)
+2026-12-31 14:14:11,929 INFO shiftvoice.nebius: POST https://api.tokenfactory.nebius.com/v1/chat/completions model=Qwen/Qwen3-30B-A3B-Instruct-2507 -> 200 (1104 ms)
+2026-12-31 14:16:09,793 INFO shiftvoice.nebius: POST https://api.tokenfactory.nebius.com/v1/chat/completions model=nvidia/Nemotron-3.5-Super-VL -> 200 (10320 ms)
+2026-12-31 14:16:41,401 INFO shiftvoice.nebius: POST https://api.tokenfactory.nebius.com/v1/chat/completions model=nvidia/Nemotron-3_5-Lightning -> 200 (19280 ms)
+2026-12-31 14:18:03,612 INFO shiftvoice.nebius: POST https://api.tokenfactory.nebius.com/v1/chat/completions model=nvidia/Nemotron-3.5-Super-VL -> 200 (8274 ms)

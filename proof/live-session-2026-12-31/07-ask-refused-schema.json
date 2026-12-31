@@ -1,0 +1,56 @@
+{
+  "abstain_reason": "schema_refusal",
+  "answer": "I hold no per-worker record, so I cannot answer that — not as a policy, as a schema. Analytics are keyed on station, shift and document version. There is no operator column to rank.",
+  "answered": false,
+  "citations": [],
+  "confidence": 0.0,
+  "cost_usd": 0.0,
+  "guard_notes": [
+    "schema refusal: no worker dimension exists (no model call was made)"
+  ],
+  "hosting_provider": "Nebius Token Factory",
+  "latency_ms": 0,
+  "missing_document": "",
+  "mode": "live",
+  "model": null,
+  "needs_team_leader": false,
+  "question": "Who is the slowest operator on this line?",
+  "retrieval": {
+    "confidence": 0.0,
+    "hits": [
+      {
+        "id": "WI-51-07",
+        "n": 1,
+        "rev": "Rev C",
+        "score": 0.0,
+        "section": "Step 6",
+        "title": "Bolt runner torque — station 51"
+      },
+      {
+        "id": "PFMEA-51",
+        "n": 2,
+        "rev": "Rev 4",
+        "score": 0.0,
+        "section": "Row 12",
+        "title": "Joint gap failure mode"
+      },
+      {
+        "id": "DE-118",
+        "n": 3,
+        "rev": "Rev A",
+        "score": 0.0,
+        "section": "—",
+        "title": "Deviation — temporary torque 38 Nm"
+      },
+      {
+        "id": "REP-4412",
+        "n": 4,
+        "rev": "—",
+        "score": 0.0,
+        "section": "2026-11-04",
+        "title": "Repair history — AL-412 on ST51-R2"
+      }
+    ]
+  },
+  "usage": null
+}

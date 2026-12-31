@@ -1,0 +1,107 @@
+{
+  "cost_usd": 0.0030759,
+  "document_type": "handwritten_log",
+  "extraction_id": "EX-58B381B0",
+  "fields": {
+    "action": {
+      "confidence": 0.95,
+      "evidence": "Action: re-tightened bracket bolt to 38 Nm",
+      "value": "re-tightened bracket bolt to 38 Nm"
+    },
+    "asset_tag": {
+      "confidence": 0.95,
+      "evidence": "Asset: ST51-R2",
+      "value": "ST51-R2"
+    },
+    "cause": {
+      "confidence": 0.95,
+      "evidence": "Cause: suspected e-coat compression",
+      "value": "suspected e-coat compression"
+    },
+    "date": {
+      "confidence": 0.95,
+      "evidence": "Date: 19-12-2026",
+      "value": "2026-12-19"
+    },
+    "downtime": {
+      "confidence": 0.95,
+      "evidence": "Downtime: 11 min",
+      "value": "11 min"
+    },
+    "fault_code": {
+      "confidence": 0.95,
+      "evidence": "Alarm: AL-412",
+      "value": "AL-412"
+    },
+    "measurement": {
+      "confidence": 0.95,
+      "evidence": "Measured: bracket bolt re-tightened to 38 Nm",
+      "value": "bracket bolt re-tightened to 38 Nm"
+    },
+    "part_lot": {
+      "confidence": 0.95,
+      "evidence": "Lot: 26K14",
+      "value": "26K14"
+    },
+    "part_number": {
+      "confidence": 0.95,
+      "evidence": "Lot: 26K14",
+      "value": "26K14"
+    },
+    "safety_flag": {
+      "confidence": 0.95,
+      "evidence": "Safety hold: none",
+      "value": "no"
+    },
+    "shift": {
+      "confidence": 0.95,
+      "evidence": "Shift: B",
+      "value": "B"
+    },
+    "station": {
+      "confidence": 0.95,
+      "evidence": "Station 51",
+      "value": "51"
+    },
+    "symptom": {
+      "confidence": 0.95,
+      "evidence": "Symptom: bracket bolt loose after tightening",
+      "value": "bracket bolt loose after tightening"
+    }
+  },
+  "gate": {
+    "lane": "C",
+    "min_field_confidence": 0.95,
+    "reasons": [
+      "instruction_conflict: 38 Nm vs WI-51-07 Step 6 spec 42 Nm (was allowed only by DE-118, expired 2026-11-21)",
+      "deviation candidate: engineer review before any log write"
+    ],
+    "required_missing": []
+  },
+  "handwriting_quality": "clear",
+  "hosting_provider": "Nebius Token Factory",
+  "latency_ms": 8274,
+  "mode": "live",
+  "model": "nvidia/Nemotron-3.5-Super-VL",
+  "model_version": "NVIDIA Nemotron 3.5 Super VL — nvidia/Nemotron-3.5-Super-VL (120B total / 12B active, FP4)",
+  "notes": "personal identifier redacted",
+  "usage": {
+    "completion_tokens": 2900,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 2265,
+      "rejected_prediction_tokens": null
+    },
+    "prompt_tokens": 1553,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0,
+      "created_cache_tokens": 0,
+      "multimodal_tokens": {
+        "image": 1104
+      }
+    },
+    "total_tokens": 4453
+  }
+}

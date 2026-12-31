@@ -1,0 +1,39 @@
+{
+  "mode": "live",
+  "posted": true,
+  "record": {
+    "approved_by": "engineer",
+    "cmms_order": {
+      "action": "coil measured, in spec",
+      "asset_tag": "ST51-R2",
+      "cause": "brake coil",
+      "downtime_min": "18",
+      "fault_code": "AL-412",
+      "measurement": "24 V at CN-04 pins 3-4",
+      "part_lot": "",
+      "part_number": "",
+      "safety_class_unchanged": true,
+      "symptom": "arm sags at brake release"
+    },
+    "engineer_note": "",
+    "id": "WO-88215",
+    "lane": "B",
+    "logbook_row": {
+      "action": "coil measured, in spec",
+      "asset": "ST51-R2",
+      "code": "AL-412",
+      "date": "2026-12-18",
+      "min": "18",
+      "shift": "B"
+    },
+    "recorded_at": "2026-12-31T05:16:46Z",
+    "session_id": "SV-S1TWK",
+    "source": {
+      "mode": "live",
+      "models": [
+        "nvidia/Nemotron-3_5-Lightning",
+        "nvidia/Nemotron-3.5-Super-VL"
+      ]
+    }
+  }
+}

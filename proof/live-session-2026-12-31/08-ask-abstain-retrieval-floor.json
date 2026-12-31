@@ -1,0 +1,57 @@
+{
+  "abstain_reason": "below_retrieval_floor",
+  "answer": "Nothing in this station's documents answers that. The question is logged as an abstention and goes to the team leader.",
+  "answered": false,
+  "citations": [],
+  "confidence": 0.0,
+  "cost_usd": 0.0,
+  "guard_notes": [
+    "retrieval confidence below floor — abstained before model call"
+  ],
+  "hosting_provider": "Nebius Token Factory",
+  "latency_ms": 0,
+  "missing_document": "No station-51 document covers this question",
+  "mode": "live",
+  "model": null,
+  "needs_team_leader": true,
+  "note": "Retrieval floor not met — abstained before any model call.",
+  "question": "What is the weather tomorrow?",
+  "retrieval": {
+    "confidence": 0.0,
+    "hits": [
+      {
+        "id": "WI-51-07",
+        "n": 1,
+        "rev": "Rev C",
+        "score": 0.0,
+        "section": "Step 6",
+        "title": "Bolt runner torque — station 51"
+      },
+      {
+        "id": "PFMEA-51",
+        "n": 2,
+        "rev": "Rev 4",
+        "score": 0.0,
+        "section": "Row 12",
+        "title": "Joint gap failure mode"
+      },
+      {
+        "id": "DE-118",
+        "n": 3,
+        "rev": "Rev A",
+        "score": 0.0,
+        "section": "—",
+        "title": "Deviation — temporary torque 38 Nm"
+      },
+      {
+        "id": "REP-4412",
+        "n": 4,
+        "rev": "—",
+        "score": 0.0,
+        "section": "2026-11-04",
+        "title": "Repair history — AL-412 on ST51-R2"
+      }
+    ]
+  },
+  "usage": null
+}

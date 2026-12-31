@@ -1,0 +1,68 @@
+{
+  "abstain_reason": null,
+  "answer": "The B-pillar bracket has an e-coat layer that compresses under load. Using 38 Nm caused a 0.4 mm joint gap after 48 hours, which could lead to water ingress and corrosion. The specification is 42 Nm to prevent this failure [1].",
+  "answered": true,
+  "citations": [
+    {
+      "id": "WI-51-07",
+      "n": 1,
+      "rev": "Rev C",
+      "section": "Step 6"
+    }
+  ],
+  "confidence": 0.95,
+  "cost_usd": 0.0001016,
+  "format_used": "json_schema",
+  "guard_notes": [],
+  "hosting_provider": "Nebius Token Factory",
+  "latency_ms": 1104,
+  "missing_document": "",
+  "mode": "live",
+  "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+  "needs_team_leader": false,
+  "question": "Why does step 6 need 42 Nm and not 38?",
+  "retrieval": {
+    "confidence": 0.97,
+    "hits": [
+      {
+        "id": "WI-51-07",
+        "n": 1,
+        "rev": "Rev C",
+        "score": 9.6,
+        "section": "Step 6",
+        "title": "Bolt runner torque — station 51"
+      },
+      {
+        "id": "DE-118",
+        "n": 2,
+        "rev": "Rev A",
+        "score": 8.0,
+        "section": "—",
+        "title": "Deviation — temporary torque 38 Nm"
+      },
+      {
+        "id": "TS-51",
+        "n": 3,
+        "rev": "Rev 2.1",
+        "score": 1.6,
+        "section": "Node n1-n14",
+        "title": "Troubleshooting sheet — station 51"
+      },
+      {
+        "id": "PFMEA-51",
+        "n": 4,
+        "rev": "Rev 4",
+        "score": 0.0,
+        "section": "Row 12",
+        "title": "Joint gap failure mode"
+      }
+    ]
+  },
+  "usage": {
+    "completion_tokens": 111,
+    "completion_tokens_details": null,
+    "prompt_tokens": 683,
+    "prompt_tokens_details": null,
+    "total_tokens": 794
+  }
+}

@@ -9,6 +9,11 @@ Submission for the **Nebius AI Builder Hackathon** (Devpost, Dec 18 2026 – Mar
 > handwritten repair log, deterministic code decides who is allowed to post it, and a floor technician gets a
 > grounded answer from the station's own documents — or an honest "I don't know".
 
+**Demo video (2:47, 1080p, live screen recording with English narration and captions):** <https://youtu.be/yPioztDlBO4>
+— recorded 2026-12-31 with the app in `SHIFTVOICE_MODE=live`; every model call in the video is a real
+call to Nebius Token Factory. Proof of the recorded session: [`proof/live-session-2026-12-31/`](proof/live-session-2026-12-31/).
+The narration is a synthetic neural voice; all data is synthetic.
+
 ---
 
 ## How this project uses Nebius
@@ -208,7 +213,8 @@ tests/        test_nebius_client · test_retrieval_guard · test_pipeline_mock �
 fixtures/     replay.json · sample_log_shift_b.jpg (synthetic)
 eval/         cases.json (18 grounded + 9 gate cases)
 scripts/      live_probe.py · run_eval.py · make_sample_photo.py · record_replay_transcript.py
-proof/        eval-replay-*.json · eval-live-2026-12-31.json · live-probe-2026-12-31.json · live-extract-2026-12-31.json · ui/01…12.png (20-check smoke screenshots)
+proof/        eval-replay-*.json · eval-live-2026-12-31.json · live-probe-2026-12-31.json · live-extract-2026-12-31.json · ui/01…12.png (20-check smoke screenshots) · live-session-2026-12-31/ (demo-video session: 9 API responses, screenshots, server-log excerpt)
+fixtures/     replay.json · sample_log_shift_b.jpg · sample_log_smudged_lot.jpg · sample_log_38nm_conflict.jpg (all synthetic)
 docs/         ARCHITECTURE.md · GUARDS.md · EVALUATION.md · demo/ (GitHub Pages static replay preview)
 ```
 
@@ -227,7 +233,17 @@ docs/         ARCHITECTURE.md · GUARDS.md · EVALUATION.md · demo/ (GitHub Pag
   * Live Field Lens extraction of the synthetic sample log → `proof/live-extract-2026-12-31.json` — 13 fields with
     evidence and confidence, lane **A**, min field confidence 0.90, 6.7 s, $0.0028 (2,563 completion tokens, 1,871 of
     them reasoning tokens).
-  * Total live spend of the 2026-12-31 run: **$0.0115** (first calls + one retry after raising the vision token cap).
+  * Total live spend of the 2026-12-31 runs: **$0.04372** (earlier probe/eval/Field Lens run $0.0115 + the demo-video
+    live session $0.0323).
+* **Demo video (2026-12-31):** a 2:47 live screen recording (`https://youtu.be/yPioztDlBO4`, unlisted until submission)
+  shows the live console end to end: Field Lens on the clean synthetic log (lane A, 13 fields, min confidence 0.90,
+  $0.00426, 9.9 s), a smudged note (lane B — `missing_required_fields: part_lot`, 10.3 s) → Nemotron 3.5 Lightning
+  draft (19.3 s, $0.00086) → engineer approval posted **WO-88215** with session SV-S1TWK, a 38 Nm note (lane C —
+  `instruction_conflict: 38 Nm vs WI-51-07 Step 6 spec 42 Nm … DE-118 expired 2026-11-21`), Floor Ask (grounded
+  answer with `WI-51-07 Rev C · Step 6`, `schema_refusal` with 0 model calls, `below_retrieval_floor` abstention with
+  0 model calls) and the Governance view. The server now logs one INFO line per chat call
+  (`POST https://api.tokenfactory.nebius.com/v1/chat/completions model=… -> 200 (… ms)`, never the key), which is
+  the excerpt shown in the video. Raw session responses/screens: `proof/live-session-2026-12-31/`.
 * Notes from the live run: the catalog ID for the draft model is `nvidia/Nemotron-3_5-Lightning` (underscore, while
   the display name uses a dot); the console sample code points at the regional `eu-south1` endpoint, which serves 4
   models and none of the three used here — the global endpoint serves all 19; Super VL and Lightning are reasoning

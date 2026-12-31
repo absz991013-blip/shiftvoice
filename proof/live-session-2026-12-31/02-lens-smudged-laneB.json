@@ -1,0 +1,108 @@
+{
+  "cost_usd": 0.0024999,
+  "document_type": "handwritten_log",
+  "extraction_id": "EX-3BC6A935",
+  "fields": {
+    "action": {
+      "confidence": 1.0,
+      "evidence": "Action: coil measured, in spec",
+      "value": "coil measured, in spec"
+    },
+    "asset_tag": {
+      "confidence": 1.0,
+      "evidence": "Asset: ST51-R2",
+      "value": "ST51-R2"
+    },
+    "cause": {
+      "confidence": 1.0,
+      "evidence": "Cause: brake coil?",
+      "value": "brake coil?"
+    },
+    "date": {
+      "confidence": 1.0,
+      "evidence": "Date: 18-12-2026",
+      "value": "2026-12-18"
+    },
+    "downtime": {
+      "confidence": 1.0,
+      "evidence": "Downtime: 18 min",
+      "value": "18 min"
+    },
+    "fault_code": {
+      "confidence": 1.0,
+      "evidence": "Alarm: AL-412",
+      "value": "AL-412"
+    },
+    "measurement": {
+      "confidence": 1.0,
+      "evidence": "Measured at CN-04 pins 3-4: 24 V",
+      "value": "24 V at CN-04 pins 3-4"
+    },
+    "part_lot": {
+      "confidence": 0.0,
+      "evidence": "",
+      "value": null
+    },
+    "part_number": {
+      "confidence": 0.0,
+      "evidence": "",
+      "value": null
+    },
+    "safety_flag": {
+      "confidence": 0.9,
+      "evidence": "Safety hold: [blank]",
+      "value": "no"
+    },
+    "shift": {
+      "confidence": 1.0,
+      "evidence": "Shift: B",
+      "value": "B"
+    },
+    "station": {
+      "confidence": 1.0,
+      "evidence": "Station 51",
+      "value": "51"
+    },
+    "symptom": {
+      "confidence": 1.0,
+      "evidence": "Symptom: arm sags at brake release",
+      "value": "arm sags at brake release"
+    }
+  },
+  "gate": {
+    "lane": "B",
+    "min_field_confidence": 1.0,
+    "reasons": [
+      "missing_required_fields: part_lot"
+    ],
+    "required_missing": [
+      "part_lot"
+    ]
+  },
+  "handwriting_quality": "clear",
+  "hosting_provider": "Nebius Token Factory",
+  "latency_ms": 10320,
+  "mode": "live",
+  "model": "nvidia/Nemotron-3.5-Super-VL",
+  "model_version": "NVIDIA Nemotron 3.5 Super VL — nvidia/Nemotron-3.5-Super-VL (120B total / 12B active, FP4)",
+  "notes": "personal identifier redacted",
+  "usage": {
+    "completion_tokens": 2260,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 1640,
+      "rejected_prediction_tokens": null
+    },
+    "prompt_tokens": 1553,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0,
+      "created_cache_tokens": 0,
+      "multimodal_tokens": {
+        "image": 1104
+      }
+    },
+    "total_tokens": 3813
+  }
+}

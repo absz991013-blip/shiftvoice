@@ -1,0 +1,106 @@
+{
+  "cost_usd": 0.0042576,
+  "document_type": "handwritten_log",
+  "extraction_id": "EX-2127FCBA",
+  "fields": {
+    "action": {
+      "confidence": 0.95,
+      "evidence": "Action: replaced relay P/N 4-1120-A re-test passed",
+      "value": "replaced relay P/N 4-1120-A re-test passed"
+    },
+    "asset_tag": {
+      "confidence": 0.9,
+      "evidence": "Asst ST51-R2",
+      "value": "ST51-R2"
+    },
+    "cause": {
+      "confidence": 0.95,
+      "evidence": "Cause: brake relay contact resistance",
+      "value": "brake relay contact resistance"
+    },
+    "date": {
+      "confidence": 0.95,
+      "evidence": "17-12-2026",
+      "value": "2026-12-17"
+    },
+    "downtime": {
+      "confidence": 0.95,
+      "evidence": "Downtime: 23 min",
+      "value": "23 min"
+    },
+    "fault_code": {
+      "confidence": 0.95,
+      "evidence": "Alarm: AL-412",
+      "value": "AL-412"
+    },
+    "measurement": {
+      "confidence": 0.95,
+      "evidence": "Measured at CN-04 pins 3-4 19.4 V",
+      "value": "19.4 V at CN-04 pins 3-4"
+    },
+    "part_lot": {
+      "confidence": 0.9,
+      "evidence": "Lot 26K14",
+      "value": "26K14"
+    },
+    "part_number": {
+      "confidence": 0.9,
+      "evidence": "P/N 4-1120-A",
+      "value": "4-1120-A"
+    },
+    "safety_flag": {
+      "confidence": 0.95,
+      "evidence": "Safety hold: none",
+      "value": "no"
+    },
+    "shift": {
+      "confidence": 0.95,
+      "evidence": "Shift B",
+      "value": "B"
+    },
+    "station": {
+      "confidence": 0.95,
+      "evidence": "Station 51",
+      "value": "51"
+    },
+    "symptom": {
+      "confidence": 0.95,
+      "evidence": "Symptom: arm does not hold at brake release",
+      "value": "arm does not hold at brake release"
+    }
+  },
+  "gate": {
+    "lane": "A",
+    "min_field_confidence": 0.9,
+    "reasons": [
+      "routine entry · no safety-class change · lot scanned · confidence >= floor"
+    ],
+    "required_missing": []
+  },
+  "handwriting_quality": "clear",
+  "hosting_provider": "Nebius Token Factory",
+  "latency_ms": 9889,
+  "mode": "live",
+  "model": "nvidia/Nemotron-3.5-Super-VL",
+  "model_version": "NVIDIA Nemotron 3.5 Super VL — nvidia/Nemotron-3.5-Super-VL (120B total / 12B active, FP4)",
+  "notes": "personal identifier redacted",
+  "usage": {
+    "completion_tokens": 4213,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 3411,
+      "rejected_prediction_tokens": null
+    },
+    "prompt_tokens": 1553,
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cached_tokens": 0,
+      "created_cache_tokens": 0,
+      "multimodal_tokens": {
+        "image": 1104
+      }
+    },
+    "total_tokens": 5766
+  }
+}
